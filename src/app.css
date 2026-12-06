@@ -143,17 +143,12 @@
     @apply text-center;
   }
 
-  article .prose .footnotes > hr {
-    @apply mt-12! mb-4! border-t border-border!;
-    border-style: solid;
+  article .prose .footnotes {
+    @apply mt-12 border-t border-solid border-border pt-4;
   }
 
   article .prose .footnotes ol {
     @apply text-sm text-muted;
-  }
-
-  .external-arrow {
-    display: none;
   }
 }
 

@@ -29,8 +29,9 @@
     <div></div>
     <div class="relative h-5 text-[11px] text-muted">
       {#each zones as z (z.label)}
-        <span class="absolute pl-1.5 whitespace-nowrap" style:left={span(x(z.from))}>{z.label}</span
-        >
+        <span class="absolute pl-1.5 whitespace-nowrap" style:left={span(x(z.from))}>
+          {z.label}
+        </span>
       {/each}
     </div>
     <div></div>

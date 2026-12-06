@@ -27,7 +27,7 @@ honest way to check my progress.
 
 <!-- prettier-ignore -->
 I wrote a [benchmark](https://leonardcser.github.io/harness-resource-bench) that captures the cost of running an agent. I ran it on
-<ClaudeLogo />, <CodexLogo />, <FxLogo />, <OmpLogo />, <OpencodeLogo />, <PiLogo /> and <SmeltLogo />.
+<ClaudeLogo/>, <CodexLogo/>, <FxLogo/>, <OmpLogo/>, <OpencodeLogo/>, <PiLogo/> and <SmeltLogo/>.
 Here are the best results, including where smelt falls short.
 
 ## Takeaways

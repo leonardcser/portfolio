@@ -23,7 +23,7 @@ evolving.
 If I had to plot it, it would look something like this:
 
 <div class="flex justify-center">
-    <AiCodeChart />
+  <AiCodeChart />
 </div>
 
 Every time something didn't work like I wanted it to, I built something that
@@ -46,7 +46,7 @@ went up and quotas went down, I took it as a reason to move to<ClaudeLogo />.
 There were features I missed, so I reimplemented them for Neovim: edit
 completions as a [plugin](https://github.com/cursortab/cursortab.nvim), and LSP
 diagnostics as an [MCP server](https://github.com/leonardcser/nvim-lsp-mcp). The
-MCP server is ~500 LOC and I still use it every day.
+MCP server is \~500 LOC and I still use it every day.
 
 ## The inflection point
 
@@ -63,7 +63,7 @@ built [`agent-mux`](https://github.com/leonardcser/agent-mux) in an afternoon.
 ## Building what's missing
 
 But no tool fits perfectly. Claude Code felt sluggish in my setup,
-and<OpencodeLogo class="ms-1.5"/> doesn't work with tmux scrollback. All I
+and<OpencodeLogo class="ms-1.5" /> doesn't work with tmux scrollback. All I
 wanted was a fast agent that fits in naturally.
 
 So I built [`smelt`](https://github.com/leonardcser/smelt).

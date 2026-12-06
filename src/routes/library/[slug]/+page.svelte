@@ -40,9 +40,9 @@
 
 <Layout>
   <Block>
-    <a href="/library" class="not-prose text-sm text-muted no-underline hover:text-accent"
-      >← Library</a
-    >
+    <a href="/library" class="not-prose text-sm text-muted no-underline hover:text-accent">
+      ← Library
+    </a>
     <div class="not-prose mt-8 flex flex-col items-start gap-8 sm:flex-row sm:gap-12">
       <div
         class="book-cover relative aspect-[2/3] w-44 shrink-0 sm:w-56"
@@ -79,11 +79,9 @@
               class="mt-3 text-xl tracking-widest text-accent"
               aria-label="{data.book.review.rating} out of 5 stars"
             >
-              <span aria-hidden="true"
-                >{'★'.repeat(data.book.review.rating)}{'☆'.repeat(
-                  5 - data.book.review.rating
-                )}</span
-              >
+              <span aria-hidden="true">
+                {'★'.repeat(data.book.review.rating)}{'☆'.repeat(5 - data.book.review.rating)}
+              </span>
             </div>
             <p class="mt-4 leading-relaxed text-muted">{data.book.review.text}</p>
           </section>

@@ -367,8 +367,10 @@
               <a
                 href="/library/{currentBook.slug}"
                 onclick={rememberPosition}
-                class="hover:text-accent focus-visible:outline-accent">{currentBook.title}</a
+                class="hover:text-accent focus-visible:outline-accent"
               >
+                {currentBook.title}
+              </a>
             </h2>
             <p class="mt-2 text-sm text-muted">by {currentBook.author}</p>
           </div>
@@ -392,8 +394,10 @@
               <span
                 class="rounded-full px-1.5 py-0.5 text-[10px] leading-none {status === option.value
                   ? 'bg-accent/20'
-                  : 'bg-muted/10'}">{option.count}</span
+                  : 'bg-muted/10'}"
               >
+                {option.count}
+              </span>
             </button>
           {/each}
         </div>
@@ -409,24 +413,30 @@
             class="cursor-pointer rounded-full px-3 py-1 text-xs transition-colors {view ===
             'gallery'
               ? 'bg-primary text-background'
-              : 'text-muted hover:text-primary'}">Gallery</button
+              : 'text-muted hover:text-primary'}"
           >
+            Gallery
+          </button>
           <button
             type="button"
             aria-pressed={view === 'shelf'}
             onclick={() => (view = 'shelf')}
             class="cursor-pointer rounded-full px-3 py-1 text-xs transition-colors {view === 'shelf'
               ? 'bg-primary text-background'
-              : 'text-muted hover:text-primary'}">Bookshelf</button
+              : 'text-muted hover:text-primary'}"
           >
+            Bookshelf
+          </button>
           <button
             type="button"
             aria-pressed={view === 'pile'}
             onclick={() => (view = 'pile')}
             class="cursor-pointer rounded-full px-3 py-1 text-xs transition-colors {view === 'pile'
               ? 'bg-primary text-background'
-              : 'text-muted hover:text-primary'}">Pile</button
+              : 'text-muted hover:text-primary'}"
           >
+            Pile
+          </button>
         </div>
       </div>
       <div aria-label="Filter by topic">
@@ -449,8 +459,10 @@
                   tag
                 )
                   ? 'bg-accent/20'
-                  : 'bg-muted/10'}">{count}</span
+                  : 'bg-muted/10'}"
               >
+                {count}
+              </span>
             </button>
           {/each}
           {#if selectedTags.length > 0}
@@ -458,8 +470,9 @@
               type="button"
               onclick={() => (selectedTags = [])}
               class="cursor-pointer px-2 py-1 text-xs text-muted transition-all hover:text-primary"
-              >Clear</button
             >
+              Clear
+            </button>
           {/if}
         </div>
       </div>

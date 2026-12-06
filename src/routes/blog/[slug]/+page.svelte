@@ -77,8 +77,9 @@
         <h1 class="mb-3">{title}</h1>
         <div class="not-prose flex flex-wrap items-center gap-1.5">
           {#if formattedDate}
-            <time datetime={data.meta?.date} class="mr-1.5 text-sm text-muted">{formattedDate}</time
-            >
+            <time datetime={data.meta?.date} class="mr-1.5 text-sm text-muted">
+              {formattedDate}
+            </time>
           {/if}
           {#if data.meta?.tags?.length}
             {#each data.meta.tags as tag (tag)}

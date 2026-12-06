@@ -98,8 +98,9 @@
       <text x={pad.l - 8} y={y(t)} dy="0.32em" text-anchor="end" class="fill-muted">{fmtY(t)}</text>
     {/each}
     {#each thin(xTicks, x, w < 480 ? 64 : 56) as t (t)}
-      <text x={x(t)} y={height - pad.b + 18} text-anchor="middle" class="fill-muted">{fmtX(t)}</text
-      >
+      <text x={x(t)} y={height - pad.b + 18} text-anchor="middle" class="fill-muted">
+        {fmtX(t)}
+      </text>
     {/each}
     {#if reference}
       <line
