@@ -1,140 +1,116 @@
-<script lang="ts" module>
+<script lang="ts">
   import type { TOCItem } from '#lib/types.ts';
+  import { cn } from '#lib/utils.ts';
+  import { onMount } from 'svelte';
+  import { slide } from 'svelte/transition';
+  import { prefersReducedMotion } from 'svelte/motion';
 
   interface Props {
     items: TOCItem[];
+    /** Show every subsection instead of only those of the active section */
+    expanded?: boolean;
+    /** Called after a link is followed, e.g. to close a disclosure */
+    onnavigate?: () => void;
+    class?: string;
   }
 
-  export type TableOfContentsProps = Props;
-</script>
+  let { items, expanded = false, onnavigate, class: className }: Props = $props();
 
-<script lang="ts">
-  import { headerHeight } from './Header.svelte';
-  import { onMount } from 'svelte';
+  let activeId = $state('');
 
-  interface Props {
-    items?: TOCItem[];
-  }
+  const activeSectionId = $derived(
+    items.find(
+      (item) => item.id === activeId || item.subsections?.some((sub) => sub.id === activeId)
+    )?.id ?? ''
+  );
 
-  let { items = [] }: Props = $props();
-
-  let activeSection = $state('');
+  const orderedIds = $derived(
+    items.flatMap((item) => [item.id, ...(item.subsections?.map((sub) => sub.id) ?? [])])
+  );
 
   onMount(() => {
-    const handleScroll = () => {
-      updateActiveSection();
-    };
+    let frame = 0;
 
-    const updateActiveSection = () => {
-      // Get the offset to account for the header
-      const offset = headerHeight + 50;
+    const update = () => {
+      frame = 0;
+      const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const line = offset + 8;
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
 
-      // Find all main section elements with their positions (only main sections, not subsections)
-      const sectionPositions = items
-        .map((section) => {
-          const element = document.getElementById(section.id);
-          if (!element) return null;
-
-          const rect = element.getBoundingClientRect();
-          const absoluteTop = window.scrollY + rect.top;
-
-          return {
-            id: section.id,
-            top: absoluteTop,
-          };
-        })
-        .filter((item): item is { id: string; top: number } => item !== null);
-
-      // Find the current section based on scroll position
-      // The active section is the last one whose top is above the current scroll + offset
-      let currentSection = '';
-      const scrollPosition = window.scrollY + offset;
-
-      for (const section of sectionPositions) {
-        if (section.top <= scrollPosition) {
-          currentSection = section.id;
-        } else {
-          break;
-        }
+      let current = '';
+      for (const id of orderedIds) {
+        const el = document.getElementById(id);
+        if (!el || el.offsetParent === null) continue;
+        if (atBottom || el.getBoundingClientRect().top <= line) current = id;
+        else break;
       }
-
-      activeSection = currentSection;
+      activeId = current;
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    updateActiveSection();
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    update();
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
     };
   });
 
-  function scrollToSection(id: string) {
-    const element = document.getElementById(id);
-    if (element) {
-      const yOffset = -headerHeight - 20;
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
+  // Re-evaluate when the item list changes (e.g. filtering on /projects)
+  $effect(() => {
+    void orderedIds;
+    window.dispatchEvent(new Event('scroll'));
+  });
+
+  function follow(event: MouseEvent, id: string) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    event.preventDefault();
+    el.scrollIntoView({ block: 'start' });
+    history.replaceState(history.state, '', `#${id}`);
+    activeId = id;
+    onnavigate?.();
   }
 </script>
 
-<nav class="sticky z-10" style="top: calc({headerHeight}px + 3rem);">
-  <div class="flex flex-col space-y-2">
-    <h3 class="text-muted-foreground mb-2 text-sm font-semibold">On this page</h3>
-    <ul class="flex flex-col space-y-1.5 text-sm">
-      {#each items as section, index (index)}
-        <li class="flex flex-col">
-          <a
-            href="#{section.id}"
-            onclick={(e) => {
-              e.preventDefault();
-              scrollToSection(section.id);
-            }}
-            class="hover:text-foreground relative w-full pl-3 text-left transition-colors {activeSection ===
-            section.id
-              ? 'text-foreground font-semibold'
-              : 'text-muted'}"
-          >
-            {#if activeSection === section.id}
-              <div class="absolute top-0 bottom-0 left-0 w-px bg-primary"></div>
-            {/if}
-            {section.label}
-          </a>
-          {#if section.subsections && activeSection === section.id}
-            <ul class="relative flex flex-col space-y-0.5 text-sm" id="toc-subsections">
-              {#each section.subsections as subsection, index (index)}
-                <li>
-                  <a
-                    href="#{subsection.id}"
-                    onclick={(e) => {
-                      e.preventDefault();
-                      scrollToSection(subsection.id);
-                    }}
-                    class="relative block w-full px-2 py-1 text-left transition-colors"
-                    style="padding-left: 1.5rem;"
-                  >
-                    {subsection.label}
-                    <div class="absolute top-1/2 left-0 h-px w-4 bg-border"></div>
-                  </a>
-                </li>
-              {/each}
-            </ul>
-          {/if}
-        </li>
-      {/each}
-    </ul>
-  </div>
-</nav>
+{#snippet link(id: string, label: string, depth: 0 | 1)}
+  {@const active = activeId === id}
+  <a
+    href="#{id}"
+    onclick={(e) => follow(e, id)}
+    aria-current={active ? 'location' : undefined}
+    class={cn(
+      'relative -ms-px block border-s py-1 leading-snug transition-colors',
+      depth === 0 ? 'ps-3' : 'ps-6',
+      active
+        ? 'border-primary font-medium text-primary'
+        : 'border-transparent text-muted hover:border-muted hover:text-primary'
+    )}
+  >
+    {label}
+  </a>
+{/snippet}
 
-<style>
-  ul#toc-subsections::before {
-    content: '';
-    position: absolute;
-    width: 1px;
-    height: calc(100% - 14px);
-    top: 0;
-    left: 0;
-    background-color: var(--color-border);
-  }
-</style>
+<nav aria-label="On this page" class={cn('text-sm', className)}>
+  <ul class="border-s border-border">
+    {#each items as section (section.id)}
+      <li>
+        {@render link(section.id, section.label, 0)}
+        {#if section.subsections?.length && (expanded || activeSectionId === section.id)}
+          <ul transition:slide={{ duration: prefersReducedMotion.current ? 0 : 180 }}>
+            {#each section.subsections as subsection (subsection.id)}
+              <li>{@render link(subsection.id, subsection.label, 1)}</li>
+            {/each}
+          </ul>
+        {/if}
+      </li>
+    {/each}
+  </ul>
+</nav>

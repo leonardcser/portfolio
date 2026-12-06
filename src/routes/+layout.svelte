@@ -2,7 +2,8 @@
   import '../app.css';
   import { ModeWatcher } from 'mode-watcher';
   import MediaPreview from '#lib/components/site/MediaPreview.svelte';
-  import Header, { headerHeight } from '#lib/components/site/Header.svelte';
+  import Header from '#lib/components/site/Header.svelte';
+  import Footer from '#lib/components/site/Footer.svelte';
   import { onNavigate } from '$app/navigation';
 
   let { children } = $props();
@@ -43,6 +44,7 @@
 <ModeWatcher />
 <MediaPreview />
 <Header />
-<div style:padding-top="{headerHeight}px">
+<div class="flex min-h-svh flex-col pt-header">
   {@render children?.()}
+  <Footer />
 </div>

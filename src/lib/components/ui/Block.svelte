@@ -4,19 +4,17 @@
 
   interface Props {
     class?: string;
-    style?: string;
     children: Snippet;
   }
 
-  let { class: className, style, children }: Props = $props();
+  let { class: className, children }: Props = $props();
 </script>
 
 <div
   class={cn(
-    'prose w-full max-w-5xl! min-w-0 border-border py-3 sm:py-4 lg:py-6 dark:prose-invert',
+    'prose w-full max-w-none min-w-0 border-b border-border py-10 first:pt-0 last:border-b-0 last:pb-0 lg:py-12',
     className
   )}
-  style="border-bottom-style: dashed; {style}"
 >
   {@render children()}
 </div>

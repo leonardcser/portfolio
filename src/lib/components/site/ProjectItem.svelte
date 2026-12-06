@@ -35,35 +35,73 @@
     awards,
     children,
   }: Props = $props();
+
+  const umamiEventPrefix = $derived(title.toLowerCase().replaceAll(' ', '-'));
 </script>
 
-<div {id} class={cn('not-prose', className)} itemscope itemtype="https://schema.org/CreativeWork">
+<article
+  {id}
+  class={cn('not-prose', className)}
+  itemscope
+  itemtype="https://schema.org/CreativeWork"
+>
   {#if demo && figureNumber !== undefined}
-    <div class={cn('mb-4 w-fit overflow-hidden border border-border/50', demoClass)}>
+    <div
+      class={cn(
+        'mb-5 w-fit max-w-full overflow-hidden border border-border bg-background',
+        demoClass
+      )}
+    >
       <ProjectDemoComponent {demo} {figureNumber} />
     </div>
   {/if}
-  <div class={contentClass}>
-    <div class="flex flex-wrap gap-1">
-      {#each tags as tag, index (index)}
-        <Tag {tag} />
-      {/each}
-      {#each linkTags || [] as props, index (index)}
-        <LinkTag {...props} umamiEventPrefix={title.toLowerCase().replaceAll(' ', '-')} />
-      {/each}
-      {#each awards || [] as award, index (index)}
-        <Tag
-          tag={award}
-          icon={RiBusinessAwardFill}
-          class="border border-amber-500 bg-transparent text-amber-500"
-        />
-      {/each}
-    </div>
-    <div class="mt-1.5">
-      <h3 class="inline font-sans text-base font-semibold" itemprop="name">{title}</h3>
-      <span class="m-0 ms-1 text-muted" itemprop="abstract">
-        {@render children()}
-      </span>
-    </div>
+  <div class={cn('min-w-0', contentClass)}>
+    {#if awards?.length}
+      <div class="mb-2 flex flex-wrap gap-1.5">
+        {#each awards as award (award)}
+          <Tag
+            tag={award}
+            icon={RiBusinessAwardFill}
+            class="border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400"
+          />
+        {/each}
+      </div>
+    {/if}
+    <h3
+      class="font-sans text-[1.0625rem] leading-snug font-semibold tracking-tight text-primary"
+      itemprop="name"
+    >
+      {title}
+    </h3>
+    <p
+      class="project-description mt-1.5 max-w-measure text-[0.9375rem] leading-relaxed text-muted"
+      itemprop="abstract"
+    >
+      {@render children()}
+    </p>
+    {#if tags.length || linkTags?.length}
+      <div class="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2">
+        {#if tags.length}
+          <ul class="flex flex-wrap gap-1.5" aria-label="Technologies">
+            {#each tags as tag (tag)}
+              <li><Tag {tag} /></li>
+            {/each}
+          </ul>
+        {/if}
+        {#if linkTags?.length}
+          <div class="flex flex-wrap gap-x-4 gap-y-1">
+            {#each linkTags as props (props.href)}
+              <LinkTag {...props} {umamiEventPrefix} />
+            {/each}
+          </div>
+        {/if}
+      </div>
+    {/if}
   </div>
-</div>
+</article>
+
+<style>
+  .project-description :global(strong) {
+    font-weight: 600;
+  }
+</style>

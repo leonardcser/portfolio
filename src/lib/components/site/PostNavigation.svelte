@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { PostMeta } from '#lib/types.ts';
+  import { cn } from '#lib/utils.ts';
 
   interface Props {
     prev: PostMeta | null;
@@ -9,29 +10,27 @@
   const { prev, next }: Props = $props();
 </script>
 
-{#if prev || next}
-  <nav class="mt-12 flex items-stretch gap-4 border-t border-border pt-8">
-    {#if prev}
-      <a href="/blog/{prev.slug}" class="group flex flex-1 flex-col items-start no-underline">
-        <span class="text-xs font-medium tracking-wide text-muted uppercase">Previous</span>
-        <span class="mt-1 text-sm font-semibold transition-colors group-hover:text-accent">
-          {prev.title}
-        </span>
-      </a>
-    {:else}
-      <div class="flex-1"></div>
-    {/if}
+{#snippet card(post: PostMeta, direction: 'prev' | 'next')}
+  <a
+    href="/blog/{post.slug}"
+    rel={direction}
+    class={cn(
+      'group flex flex-col gap-1 border border-border p-4 transition-colors hover:border-muted/60',
+      direction === 'next' && 'sm:col-start-2 sm:items-end sm:text-right'
+    )}
+  >
+    <span class="text-xs font-medium text-muted">
+      {direction === 'prev' ? '← Previous' : 'Next →'}
+    </span>
+    <span class="text-base leading-snug font-semibold text-primary group-hover:text-accent">
+      {post.title}
+    </span>
+  </a>
+{/snippet}
 
-    {#if next}
-      <a
-        href="/blog/{next.slug}"
-        class="group flex flex-1 flex-col items-end text-right no-underline"
-      >
-        <span class="text-xs font-medium tracking-wide text-muted uppercase">Next</span>
-        <span class="mt-1 text-sm font-semibold transition-colors group-hover:text-accent">
-          {next.title}
-        </span>
-      </a>
-    {/if}
+{#if prev || next}
+  <nav aria-label="More posts" class="mt-8 grid gap-3 sm:grid-cols-2">
+    {#if prev}{@render card(prev, 'prev')}{/if}
+    {#if next}{@render card(next, 'next')}{/if}
   </nav>
 {/if}

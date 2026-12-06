@@ -1,5 +1,6 @@
-<script module lang="ts">
-  import type { IconType } from 'svelte-icons-pack';
+<script lang="ts">
+  import { cn } from '#lib/utils.ts';
+  import { Icon, type IconType } from 'svelte-icons-pack';
 
   interface Props {
     href: string;
@@ -7,47 +8,35 @@
     class?: string;
     icon?: IconType;
     iconSize?: number;
-    target?: string;
-    rel?: string;
     umamiEventPrefix: string;
     active?: boolean;
     onclick?: () => void;
   }
-
-  export type NavItemProps = Props;
-</script>
-
-<script lang="ts">
-  import { cn } from '#lib/utils.ts';
-  import { Icon } from 'svelte-icons-pack';
 
   let {
     href,
     label,
     class: className,
     icon,
-    iconSize = 16,
-    target,
-    rel,
+    iconSize = 15,
     umamiEventPrefix,
     active = false,
     onclick,
-  }: NavItemProps = $props();
+  }: Props = $props();
 
-  // Only use _blank for external links
   const isExternal = $derived(href.startsWith('http'));
-  const finalTarget = $derived(target ?? (isExternal ? '_blank' : undefined));
-  const finalRel = $derived(rel ?? (isExternal ? 'noopener noreferrer' : undefined));
 </script>
 
 <a
   {href}
-  target={finalTarget}
-  rel={finalRel}
+  target={isExternal ? '_blank' : undefined}
+  rel={isExternal ? 'noopener noreferrer' : undefined}
   data-umami-event={umamiEventPrefix}
+  aria-current={active ? 'page' : undefined}
+  title={icon ? label : undefined}
   {onclick}
   class={cn(
-    'not-prose flex items-center gap-1.5 text-sm font-semibold transition-colors',
+    'flex items-center gap-1.5 text-sm font-medium transition-colors',
     active ? 'text-primary' : 'text-muted hover:text-primary',
     className
   )}

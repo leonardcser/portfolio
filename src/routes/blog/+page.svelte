@@ -48,16 +48,20 @@
 </svelte:head>
 
 <Layout>
-  <Block class="pb-4!">
-    <div class="flex items-center justify-between">
-      <h1 class="!mb-0">Blog</h1>
+  <Block>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1>Blog</h1>
+        <p class="lead mb-0!">Thoughts on software engineering, design, and technology.</p>
+      </div>
       <a
         href="/rss.xml"
         target="_blank"
         rel="noopener noreferrer"
-        class="not-prose inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs text-muted transition-colors hover:border-muted hover:text-primary"
+        data-umami-event="blog-rss"
+        class="not-prose inline-flex h-8 items-center gap-1.5 border border-border px-3 text-[0.8125rem] font-medium text-muted transition-colors hover:border-muted/60 hover:text-primary"
       >
-        <Icon src={FiRss} size="12" />
+        <Icon src={FiRss} size={13} />
         RSS
       </a>
     </div>
@@ -65,11 +69,16 @@
 
   <Block>
     {#if data.posts.length > 0}
-      <div class="not-prose space-y-8">
+      <div class="not-prose space-y-10">
         {#each groupedByYear as { year, posts } (year)}
-          <section>
-            <div class="mb-3 text-sm font-semibold text-muted tabular-nums">{year}</div>
-            <div class="space-y-1">
+          <section aria-labelledby="year-{year}">
+            <h2
+              id="year-{year}"
+              class="mb-2 border-b border-border pb-2 font-sans text-sm font-semibold text-primary tabular-nums"
+            >
+              {year}
+            </h2>
+            <div>
               {#each posts as post (post.slug)}
                 <BlogItem {post} />
               {/each}
@@ -78,7 +87,7 @@
         {/each}
       </div>
     {:else}
-      <p class="text-sm text-muted">No posts yet</p>
+      <p class="text-muted">No posts yet.</p>
     {/if}
   </Block>
 </Layout>

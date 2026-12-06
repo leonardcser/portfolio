@@ -1,42 +1,39 @@
-<script lang="ts" module>
-  import type { TOCItem } from '#lib/types.ts';
-  export type LayoutProps = Props;
-</script>
-
 <script lang="ts">
+  import type { TOCItem } from '#lib/types.ts';
   import { cn } from '#lib/utils.ts';
   import type { Snippet } from 'svelte';
   import TableOfContents from './TableOfContents.svelte';
-  import { headerHeight } from './Header.svelte';
 
   interface Props {
+    /** Sections listed in the sticky side rail on large screens */
     tocItems?: TOCItem[];
     class?: string;
     children: Snippet;
   }
 
-  let { tocItems, class: className, children }: Props = $props();
-
-  const showToc = $derived(tocItems !== undefined && tocItems.length > 0);
+  let { tocItems = [], class: className, children }: Props = $props();
 </script>
 
-<div class={cn('flex', className)}>
-  {#if showToc}
-    <aside
-      class="hidden w-66.5 shrink-0 border-s border-border/50 bg-card lg:ms-12 lg:block lg:ps-12 lg:pe-4 lg:pt-34"
-    >
-      <TableOfContents items={tocItems} />
-    </aside>
-  {/if}
-  <main
+<main class="page-frame flex flex-1 flex-col border-border bg-card md:border-x">
+  <div
     class={cn(
-      'relative mx-0 flex flex-1 flex-col items-start overflow-x-hidden border-b border-border/50 bg-card px-6 py-8 md:mx-12 md:px-10 md:py-10 lg:py-26',
-      showToc
-        ? 'items-start border-x lg:ms-0 lg:me-12 lg:border-s-0 lg:px-20 lg:ps-6'
-        : 'items-center border-x lg:mx-12 lg:px-20'
+      'flex-1 page-inset py-10 sm:py-12 lg:py-16',
+      tocItems.length && 'lg:grid lg:grid-cols-[var(--spacing-rail)_minmax(0,1fr)] lg:gap-x-14',
+      className
     )}
-    style={`min-height: calc(100vh - ${headerHeight}px)`}
   >
-    {@render children()}
-  </main>
-</div>
+    {#if tocItems.length}
+      <aside class="hidden lg:block">
+        <div
+          class="sticky top-[calc(var(--spacing-header)+2rem)] max-h-[calc(100svh-var(--spacing-header)-4rem)] overflow-y-auto pb-4"
+        >
+          <p class="mb-3 text-sm font-medium text-primary">On this page</p>
+          <TableOfContents items={tocItems} />
+        </div>
+      </aside>
+    {/if}
+    <div class="flex min-w-0 flex-col items-start">
+      {@render children()}
+    </div>
+  </div>
+</main>

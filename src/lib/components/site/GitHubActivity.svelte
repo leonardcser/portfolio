@@ -151,9 +151,9 @@
   });
 </script>
 
-<div class={cn('not-prose border border-border/50 p-4', className)}>
-  <div class="mb-3 flex flex-wrap items-center gap-2 text-sm">
-    <div class="flex items-center gap-1.5 text-muted">
+<div class={cn('not-prose border border-border bg-background/60 p-4 sm:p-5', className)}>
+  <div class="mb-4 flex flex-wrap items-center gap-2 text-sm">
+    <div class="me-1 flex items-center gap-1.5 font-medium text-primary">
       <Icon src={BsGithub} size="14" />
       <span>Recent activity</span>
     </div>
@@ -163,7 +163,7 @@
           href={repo.url}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2 py-0.5 text-xs transition-colors hover:border-muted hover:bg-border/30"
+          class="inline-flex h-6 items-center gap-1 border border-border bg-card px-2 font-mono text-xs text-muted transition-colors hover:border-muted/60 hover:text-primary"
           data-umami-event={`github-repo-${repo.name}`}
         >
           <Icon src={getRepoIcon(repo.eventTypes)} size="12" className="text-muted" />
@@ -174,11 +174,11 @@
   </div>
 
   {#if loading}
-    <div class="space-y-2">
+    <div class="space-y-2.5">
       {#each [0, 1, 2, 3, 4] as i (i)}
         <div class="flex items-center gap-3">
-          <div class="h-4 w-4 animate-pulse rounded bg-border/50"></div>
-          <div class="h-4 w-48 animate-pulse rounded bg-border/50"></div>
+          <div class="h-4 w-4 animate-pulse bg-border/50"></div>
+          <div class="h-4 w-48 animate-pulse bg-border/50"></div>
         </div>
       {/each}
     </div>
@@ -187,22 +187,24 @@
   {:else if events.length === 0}
     <p class="text-sm text-muted">No recent activity</p>
   {:else}
-    <div class="space-y-2">
+    <div class="space-y-2.5">
       {#each events as event (event.id)}
         <a
           href={`https://github.com/${username}/${event.repo}`}
           target="_blank"
           rel="noopener noreferrer"
-          class="group flex items-start gap-2 text-sm transition-colors hover:text-accent"
+          class="group flex items-start gap-2.5 text-sm transition-colors"
           data-umami-event={`github-activity-${event.repo}`}
         >
           <Icon src={getEventIcon(event.type)} size="16" className="mt-0.5 shrink-0 text-muted" />
           <span class="min-w-0 flex-1">
-            <span class="font-medium">{event.repo}</span>
+            <span class="font-medium text-primary group-hover:text-accent">{event.repo}</span>
             <span class="text-muted"> - </span>
             <span class="text-muted group-hover:text-accent">{event.message}</span>
           </span>
-          <span class="shrink-0 text-xs text-muted">{getRelativeTime(event.date)}</span>
+          <span class="shrink-0 pt-0.5 text-xs text-muted tabular-nums">
+            {getRelativeTime(event.date)}
+          </span>
         </a>
       {/each}
     </div>

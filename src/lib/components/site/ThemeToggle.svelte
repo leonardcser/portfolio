@@ -1,39 +1,31 @@
 <script lang="ts">
   import { mode, toggleMode } from 'mode-watcher';
-  import type { HTMLButtonAttributes } from 'svelte/elements';
-  import { slide } from 'svelte/transition';
   import { Icon } from 'svelte-icons-pack';
   import { IoMoon, IoSunny } from 'svelte-icons-pack/io';
-
   import { cn } from '#lib/utils.ts';
 
-  const { ...props }: HTMLButtonAttributes = $props();
+  interface Props {
+    class?: string;
+  }
+
+  const { class: className }: Props = $props();
 </script>
 
 <noscript>
   <style>
-    .theme-toggle-wrapper {
+    .theme-toggle {
       display: none !important;
     }
   </style>
 </noscript>
 
 <button
-  {...props}
-  onclick={(e) => {
-    e.preventDefault();
-    toggleMode();
-  }}
-  class={cn(props.class, 'theme-toggle-wrapper relative flex w-fit min-w-8 items-center p-2')}
-  aria-label="Toggle theme"
+  onclick={toggleMode}
+  class={cn(
+    'theme-toggle -me-2 grid size-9 place-items-center text-muted transition-colors hover:text-primary',
+    className
+  )}
+  aria-label={mode.current === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
 >
-  {#if mode.current === 'dark'}
-    <div in:slide={{ duration: 200 }} out:slide={{ duration: 200 }} class="absolute left-2">
-      <Icon src={IoMoon} size={16} />
-    </div>
-  {:else}
-    <div in:slide={{ duration: 200 }} out:slide={{ duration: 200 }} class="absolute left-2">
-      <Icon src={IoSunny} size={16} />
-    </div>
-  {/if}
+  <Icon src={mode.current === 'dark' ? IoMoon : IoSunny} size={15} />
 </button>

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { Icon } from 'svelte-icons-pack';
+  import { FiArrowLeft } from 'svelte-icons-pack/fi';
   import Layout from '#lib/components/site/Layout.svelte';
   import Block from '#lib/components/ui/Block.svelte';
   import { SITE_NAME, SITE_URL } from '#lib/constants.ts';
@@ -40,8 +42,16 @@
 
 <Layout>
   <Block>
-    <a href="/library" class="not-prose text-sm text-muted no-underline hover:text-accent">
-      ← Library
+    <a
+      href="/library"
+      class="not-prose group inline-flex items-center gap-1.5 text-sm font-medium text-muted no-underline transition-colors hover:text-primary"
+    >
+      <Icon
+        src={FiArrowLeft}
+        size={14}
+        className="transition-transform group-hover:-translate-x-0.5"
+      />
+      Library
     </a>
     <div class="not-prose mt-8 flex flex-col items-start gap-8 sm:flex-row sm:gap-12">
       <div
@@ -60,7 +70,7 @@
         </span>
       </div>
       <div class="min-w-0">
-        <p class="mb-2 text-xs font-semibold tracking-widest text-accent uppercase">
+        <p class="mb-3 eyebrow text-accent">
           {data.book.status === 'reading'
             ? 'Currently reading'
             : data.book.status === 'queue'
@@ -69,12 +79,16 @@
                 ? 'Last read'
                 : 'Read'}
         </p>
-        <h1 class="font-serif text-3xl font-semibold sm:text-4xl">{data.book.title}</h1>
-        <p class="mt-2 text-sm text-muted">by {data.book.author}</p>
-        <p class="mt-6 leading-relaxed text-muted">{data.book.description}</p>
+        <h1 class="page-title">
+          {data.book.title}
+        </h1>
+        <p class="mt-3 text-muted">by {data.book.author}</p>
+        <p class="mt-6 max-w-measure text-[1.0625rem] leading-relaxed text-body">
+          {data.book.description}
+        </p>
         {#if data.book.review}
-          <section class="mt-10 border-t border-border pt-6" aria-label="My review">
-            <h2 class="font-serif text-xl font-semibold">My review</h2>
+          <section class="mt-10 max-w-measure border-t border-border pt-8" aria-label="My review">
+            <h2 class="text-xl font-semibold text-primary">My review</h2>
             <div
               class="mt-3 text-xl tracking-widest text-accent"
               aria-label="{data.book.review.rating} out of 5 stars"
@@ -83,7 +97,7 @@
                 {'★'.repeat(data.book.review.rating)}{'☆'.repeat(5 - data.book.review.rating)}
               </span>
             </div>
-            <p class="mt-4 leading-relaxed text-muted">{data.book.review.text}</p>
+            <p class="mt-4 text-[1.125rem] leading-relaxed text-body">{data.book.review.text}</p>
           </section>
         {/if}
       </div>

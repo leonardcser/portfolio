@@ -3,7 +3,6 @@
   import type { TOCItem } from '#lib/types.ts';
   import Block from '#lib/components/ui/Block.svelte';
   import { SITE_URL, SITE_NAME } from '#lib/constants.ts';
-  import { BsGithub } from 'svelte-icons-pack/bs';
   import SwissFlag from '#lib/components/site/SwissFlag.svelte';
   import { Icon } from 'svelte-icons-pack';
   import GitHubActivity from '#lib/components/site/GitHubActivity.svelte';
@@ -25,7 +24,7 @@
       logoClass: 'w-18',
       title: 'École Polytechnique Fédérale de Lausanne (EPFL)',
       description:
-        'I discoved my passion for computer science here at EPFL. I studied OOP in Java and Numerical Computation.',
+        'I discovered my passion for computer science here at EPFL. I studied OOP in Java and Numerical Computation.',
       date: '2020 - 2023',
     },
     {
@@ -113,26 +112,16 @@
 <Layout {tocItems}>
   <Block>
     <h1>Hello.</h1>
-    <p>Welcome to my portfolio!</p>
-    <p>
-      I'm a <span class="font-semibold">ML and software</span> student based in Switzerland <SwissFlag
-        class="me-1 mb-1 inline size-3.5"
-      />. I love working problems and I am a curious learner.
+    <p class="lead">
+      Welcome to my portfolio! I'm an <strong>ML and software</strong> student based in Switzerland
+      <SwissFlag class="mb-0.5 inline size-3.5 align-baseline" />. I love working on problems and I
+      am a curious learner.
     </p>
     <p>
       You can find more technical details of my projects on my
-      <a
-        href="https://github.com/leonardcser"
-        class="inline-flex items-center gap-1"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        GitHub
-        <Icon src={BsGithub} />
-      </a>
-      .
+      <a href="https://github.com/leonardcser" target="_blank" rel="noopener noreferrer">GitHub</a>.
     </p>
-    <GitHubActivity username="leonardcser" class="mt-4" />
+    <GitHubActivity username="leonardcser" class="mt-6" />
   </Block>
   <Block>
     <h2 id="journey">Journey</h2>
@@ -151,15 +140,14 @@
     sectionTitle="Projects"
     {figureNumbers}
     useGridLayout
-    firstBlockPadding
   >
     <a
       href="/projects"
-      class="not-prose inline-flex items-center gap-2 text-muted transition-colors hover:text-primary"
+      class="group inline-flex h-10 items-center gap-2 border border-border px-4 text-sm font-medium text-primary transition-colors hover:border-muted/60"
       data-umami-event="see-all-projects"
     >
       See all projects
-      <Icon src={FiArrowRight} />
+      <Icon src={FiArrowRight} className="transition-transform group-hover:translate-x-0.5" />
     </a>
   </ProjectSection>
 </Layout>

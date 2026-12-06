@@ -3,7 +3,7 @@
   import type { TOCItem } from '#lib/types.ts';
   import Block from '#lib/components/ui/Block.svelte';
   import { getAllProjects, projectCategories, computeFigureNumbers } from '#lib/data/projects.ts';
-  import { cn } from '#lib/utils.ts';
+  import FilterChip from '#lib/components/ui/FilterChip.svelte';
   import ProjectSection from '#lib/components/site/ProjectSection.svelte';
   import { SITE_URL, SITE_NAME } from '#lib/constants.ts';
 
@@ -102,51 +102,36 @@
 <Layout {tocItems}>
   <Block>
     <h1>All Projects</h1>
-    <p>
+    <p class="lead">
       A complete collection of my professional work and personal projects. For featured highlights,
       visit the <a href="/">homepage</a>.
     </p>
 
-    <!-- Category Filter -->
-    <div class="not-prose mt-6">
-      <div class="mb-3 flex items-center gap-2">
-        <span class="text-sm font-medium text-muted">Filter by category</span>
-        {#if selectedCategories.length > 0}
-          <span class="text-xs text-muted/70">{filteredProjects.length}/{allProjects.length}</span>
-        {/if}
-      </div>
-      <div class="flex flex-wrap gap-1">
-        {#each availableCategories as category (category.name)}
-          {@const isSelected = selectedCategories.includes(category.name)}
-          {@const count = category.projectIds.length}
-          <button
-            onclick={() => toggleCategory(category.name)}
-            class={cn(
-              'flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-all duration-150',
-              isSelected
-                ? 'border-accent/50 bg-accent/10 text-accent'
-                : 'border-border/50 text-muted hover:border-border hover:bg-muted/5 hover:text-primary'
-            )}
-          >
-            <span>{category.name}</span>
-            <span
-              class={cn(
-                'rounded-full px-1.5 py-0.5 text-[10px] leading-none',
-                isSelected ? 'bg-accent/20' : 'bg-muted/10'
-              )}
-            >
-              {count}
-            </span>
-          </button>
-        {/each}
+    <div class="not-prose mt-8" role="group" aria-label="Filter by category">
+      <div class="mb-3 flex items-baseline gap-3 text-sm">
+        <span class="font-medium text-primary">Filter by category</span>
+        <span class="text-muted tabular-nums">
+          {filteredProjects.length} of {allProjects.length}
+        </span>
         {#if selectedCategories.length > 0}
           <button
+            type="button"
             onclick={clearFilters}
-            class="cursor-pointer px-2 py-1 text-xs text-muted transition-all hover:text-primary"
+            class="ms-auto cursor-pointer text-muted underline-offset-4 transition-colors hover:text-primary hover:underline"
           >
             Clear
           </button>
         {/if}
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        {#each availableCategories as category (category.name)}
+          <FilterChip
+            label={category.name}
+            count={category.projectIds.length}
+            pressed={selectedCategories.includes(category.name)}
+            onclick={() => toggleCategory(category.name)}
+          />
+        {/each}
       </div>
     </div>
   </Block>
@@ -166,7 +151,6 @@
     {figureNumbers}
     {visibleProjectIds}
     useGridLayout
-    firstBlockPadding
   />
 
   {#if filteredProjects.length === 0}

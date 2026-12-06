@@ -5,6 +5,8 @@
   import { SITE_NAME, SITE_URL } from '#lib/constants.ts';
   import { afterNavigate } from '$app/navigation';
   import { tick } from 'svelte';
+  import FilterChip from '#lib/components/ui/FilterChip.svelte';
+  import SegmentedControl from '#lib/components/ui/SegmentedControl.svelte';
   let selectedTags = $state<string[]>([]);
   let status = $state<'read' | 'queue'>('read');
   let view = $state<'gallery' | 'shelf' | 'pile'>('gallery');
@@ -336,15 +338,15 @@
 {/snippet}
 
 <Layout>
-  <Block class="pb-2!">
+  <Block>
     <h1>Library</h1>
-    <p>Books I've read, what I'm reading, and what's next.</p>
+    <p class="lead">Books I've read, what I'm reading, and what's next.</p>
   </Block>
 
-  <Block class="pt-2!">
+  <Block>
     {#if currentBook}
       <section
-        class="not-prose mb-10 rounded-lg border border-border bg-card/40 p-4 sm:p-5"
+        class="not-prose mb-10 border border-border bg-background/60 p-4 sm:p-6"
         aria-label="Currently reading"
       >
         <div class="flex items-center gap-5 sm:gap-7">
@@ -360,10 +362,8 @@
             {@render cover(currentBook)}
           </a>
           <div class="min-w-0">
-            <p class="mb-2 text-xs font-semibold tracking-widest text-accent uppercase">
-              Currently reading
-            </p>
-            <h2 class="font-serif text-xl leading-tight font-semibold text-primary sm:text-2xl">
+            <p class="mb-2 eyebrow text-accent">Currently reading</p>
+            <h2 class="text-xl leading-tight font-semibold text-primary sm:text-2xl">
               <a
                 href="/library/{currentBook.slug}"
                 onclick={rememberPosition}
@@ -377,103 +377,49 @@
         </div>
       </section>
     {/if}
-    <div class="not-prose mb-8 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <div class="flex gap-1" aria-label="Reading status">
-          {#each [{ value: 'read' as const, label: 'Read', count: readCount }, { value: 'queue' as const, label: 'Queue', count: queueCount }] as option (option.value)}
-            <button
-              type="button"
-              aria-pressed={status === option.value}
-              onclick={() => selectStatus(option.value)}
-              class="flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-all duration-150 {status ===
-              option.value
-                ? 'border-accent/50 bg-accent/10 text-accent'
-                : 'border-border/50 text-muted hover:border-border hover:bg-muted/5 hover:text-primary'}"
-            >
-              <span>{option.label}</span>
-              <span
-                class="rounded-full px-1.5 py-0.5 text-[10px] leading-none {status === option.value
-                  ? 'bg-accent/20'
-                  : 'bg-muted/10'}"
-              >
-                {option.count}
-              </span>
-            </button>
-          {/each}
-        </div>
-        <div
-          class="flex rounded-full border border-border p-1"
-          role="group"
-          aria-label="Library view"
-        >
-          <button
-            type="button"
-            aria-pressed={view === 'gallery'}
-            onclick={() => (view = 'gallery')}
-            class="cursor-pointer rounded-full px-3 py-1 text-xs transition-colors {view ===
-            'gallery'
-              ? 'bg-primary text-background'
-              : 'text-muted hover:text-primary'}"
-          >
-            Gallery
-          </button>
-          <button
-            type="button"
-            aria-pressed={view === 'shelf'}
-            onclick={() => (view = 'shelf')}
-            class="cursor-pointer rounded-full px-3 py-1 text-xs transition-colors {view === 'shelf'
-              ? 'bg-primary text-background'
-              : 'text-muted hover:text-primary'}"
-          >
-            Bookshelf
-          </button>
-          <button
-            type="button"
-            aria-pressed={view === 'pile'}
-            onclick={() => (view = 'pile')}
-            class="cursor-pointer rounded-full px-3 py-1 text-xs transition-colors {view === 'pile'
-              ? 'bg-primary text-background'
-              : 'text-muted hover:text-primary'}"
-          >
-            Pile
-          </button>
-        </div>
+    <div class="not-prose mb-10 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <SegmentedControl
+          label="Reading status"
+          value={status}
+          onchange={selectStatus}
+          options={[
+            { value: 'read', label: 'Read', count: readCount },
+            { value: 'queue', label: 'Queue', count: queueCount },
+          ]}
+        />
+        <SegmentedControl
+          label="Library view"
+          bind:value={view}
+          options={[
+            { value: 'gallery', label: 'Gallery' },
+            { value: 'shelf', label: 'Bookshelf' },
+            { value: 'pile', label: 'Pile' },
+          ]}
+        />
       </div>
-      <div aria-label="Filter by topic">
-        <p class="mb-3 text-sm font-medium text-muted">Filter by topic</p>
-        <div class="flex flex-wrap gap-1">
-          {#each availableTags as { tag, count } (tag)}
-            <button
-              type="button"
-              aria-pressed={selectedTags.includes(tag)}
-              onclick={() => toggleTag(tag)}
-              class="flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-all duration-150 {selectedTags.includes(
-                tag
-              )
-                ? 'border-accent/50 bg-accent/10 text-accent'
-                : 'border-border/50 text-muted hover:border-border hover:bg-muted/5 hover:text-primary'}"
-            >
-              <span>{tag}</span>
-              <span
-                class="rounded-full px-1.5 py-0.5 text-[10px] leading-none {selectedTags.includes(
-                  tag
-                )
-                  ? 'bg-accent/20'
-                  : 'bg-muted/10'}"
-              >
-                {count}
-              </span>
-            </button>
-          {/each}
+      <div role="group" aria-label="Filter by topic">
+        <div class="mb-3 flex items-baseline gap-3 text-sm">
+          <span class="font-medium text-primary">Filter by topic</span>
           {#if selectedTags.length > 0}
             <button
               type="button"
               onclick={() => (selectedTags = [])}
-              class="cursor-pointer px-2 py-1 text-xs text-muted transition-all hover:text-primary"
+              class="ms-auto cursor-pointer text-muted underline-offset-4 transition-colors hover:text-primary hover:underline"
             >
               Clear
             </button>
           {/if}
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          {#each availableTags as { tag, count } (tag)}
+            <FilterChip
+              label={tag}
+              {count}
+              pressed={selectedTags.includes(tag)}
+              onclick={() => toggleTag(tag)}
+            />
+          {/each}
         </div>
       </div>
     </div>

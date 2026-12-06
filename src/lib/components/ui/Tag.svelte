@@ -13,12 +13,12 @@
 
 <span
   class={cn(
-    'inline-flex items-center bg-accent/20 px-1.5 font-mono text-sm font-medium tracking-tight text-nowrap text-accent',
+    'inline-flex h-6 items-center gap-1.5 border border-border bg-background px-2 font-mono text-xs text-nowrap text-muted',
     className
   )}
 >
   {#if icon}
-    <Icon src={icon} className="me-1.5" />
+    <Icon src={icon} size={12} />
   {/if}
   {tag}
 </span>
