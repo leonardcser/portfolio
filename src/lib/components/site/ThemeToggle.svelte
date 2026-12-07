@@ -1,5 +1,6 @@
 <script lang="ts">
   import { mode, toggleMode } from 'mode-watcher';
+  import { slide } from 'svelte/transition';
   import { Icon } from 'svelte-icons-pack';
   import { IoMoon, IoSunny } from 'svelte-icons-pack/io';
   import { cn } from '#lib/utils.ts';
@@ -27,5 +28,9 @@
   )}
   aria-label={mode.current === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
 >
-  <Icon src={mode.current === 'dark' ? IoMoon : IoSunny} size={15} />
+  {#key mode.current}
+    <span class="block [grid-area:1/1]" transition:slide={{ duration: 200 }}>
+      <Icon src={mode.current === 'dark' ? IoMoon : IoSunny} size={15} />
+    </span>
+  {/key}
 </button>

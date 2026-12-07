@@ -29,7 +29,7 @@
 {/snippet}
 
 {#if prev || next}
-  <nav aria-label="More posts" class="mt-8 grid gap-3 sm:grid-cols-2">
+  <nav aria-label="More posts" class="mt-6 grid gap-3 sm:grid-cols-2">
     {#if prev}{@render card(prev, 'prev')}{/if}
     {#if next}{@render card(next, 'next')}{/if}
   </nav>

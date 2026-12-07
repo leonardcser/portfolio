@@ -10,11 +10,6 @@
   let { class: className, children }: Props = $props();
 </script>
 
-<div
-  class={cn(
-    'prose w-full max-w-none min-w-0 border-b border-border py-10 first:pt-0 last:border-b-0 last:pb-0 lg:py-12',
-    className
-  )}
->
+<div class={cn('prose w-full max-w-none min-w-0 py-6 first:pt-0 last:pb-0 lg:py-7', className)}>
   {@render children()}
 </div>

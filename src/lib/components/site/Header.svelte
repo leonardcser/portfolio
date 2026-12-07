@@ -51,8 +51,7 @@
             class="py-1.5"
           />
         {/each}
-        <span class="h-4 w-px bg-border" aria-hidden="true"></span>
-        <ThemeToggle />
+        <ThemeToggle class="-ms-2" />
       </div>
 
       <div class="ml-auto flex items-center gap-1 md:hidden">

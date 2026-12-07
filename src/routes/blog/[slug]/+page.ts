@@ -89,12 +89,8 @@ export const load: PageLoad = async ({ params }) => {
     }
   }
 
-  const body = rawContent.replace(/^---[\s\S]*?---/, '').replace(/```[\s\S]*?```/g, '');
-  const readingMinutes = Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 230));
-
   return {
     content: post.default,
-    readingMinutes,
     meta: { ...post.metadata, tags: post.metadata.tags || [] },
     slug: params.slug,
     tocItems,

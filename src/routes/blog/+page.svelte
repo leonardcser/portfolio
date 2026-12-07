@@ -52,7 +52,7 @@
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <h1>Blog</h1>
-        <p class="lead mb-0!">Thoughts on software engineering, design, and technology.</p>
+        <p class="mb-0!">Thoughts on software engineering, design, and technology.</p>
       </div>
       <a
         href="/rss.xml"
@@ -65,11 +65,9 @@
         RSS
       </a>
     </div>
-  </Block>
 
-  <Block>
     {#if data.posts.length > 0}
-      <div class="not-prose space-y-10">
+      <div class="not-prose mt-10 space-y-8">
         {#each groupedByYear as { year, posts } (year)}
           <section aria-labelledby="year-{year}">
             <h2

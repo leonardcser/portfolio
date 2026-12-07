@@ -340,13 +340,10 @@
 <Layout>
   <Block>
     <h1>Library</h1>
-    <p class="lead">Books I've read, what I'm reading, and what's next.</p>
-  </Block>
-
-  <Block>
+    <p>Books I've read, what I'm reading, and what's next.</p>
     {#if currentBook}
       <section
-        class="not-prose mb-10 border border-border bg-background/60 p-4 sm:p-6"
+        class="not-prose mt-8 mb-8 border border-border bg-background/60 p-4 sm:p-6"
         aria-label="Currently reading"
       >
         <div class="flex items-center gap-5 sm:gap-7">
@@ -377,7 +374,7 @@
         </div>
       </section>
     {/if}
-    <div class="not-prose mb-10 space-y-6">
+    <div class="not-prose mb-8 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <SegmentedControl
           label="Reading status"

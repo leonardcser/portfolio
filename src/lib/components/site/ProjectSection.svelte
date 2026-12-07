@@ -3,34 +3,44 @@
   import type { Project } from '#lib/data/projects.ts';
   import { cn } from '#lib/utils.ts';
   import Block from '#lib/components/ui/Block.svelte';
-  import ProjectItem from './ProjectItem.svelte';
+  import ProjectCard from './ProjectCard.svelte';
 
   interface Props {
     projects: Project[];
     sectionId: string;
     sectionTitle: string;
     figureNumbers: Map<string, number>;
-    /** Two-column grid driven by each project's GridConfig, instead of a stacked list */
-    useGridLayout?: boolean;
     /** Set of visible project IDs for filtering */
     visibleProjectIds?: Set<string>;
     /** Optional footer content rendered after the projects */
     children?: Snippet;
   }
 
-  const {
-    projects,
-    sectionId,
-    sectionTitle,
-    figureNumbers,
-    useGridLayout = false,
-    visibleProjectIds,
-    children,
-  }: Props = $props();
+  const { projects, sectionId, sectionTitle, figureNumbers, visibleProjectIds, children }: Props =
+    $props();
 
   const filteredProjects = $derived(
     visibleProjectIds ? projects.filter((p) => visibleProjectIds.has(p.id)) : projects
   );
+
+  type Cell = { project: Project; wide: boolean } | { filler: string };
+
+  /** Lay projects into two-column rows, filling a lone half-width tile's row with an empty cell. */
+  const cells = $derived.by(() => {
+    const out: Cell[] = [];
+    let open = false;
+    for (const project of filteredProjects) {
+      const wide = project.grid?.span !== 1;
+      if (wide && open) {
+        out.push({ filler: `before-${project.id}` });
+        open = false;
+      }
+      out.push({ project, wide });
+      if (!wide) open = !open;
+    }
+    if (open) out.push({ filler: 'end' });
+    return out;
+  });
 </script>
 
 {#if filteredProjects.length}
@@ -38,34 +48,23 @@
     <section aria-labelledby={sectionId}>
       <h2 id={sectionId}>{sectionTitle}</h2>
       <div
-        class={cn(
-          'not-prose mt-8',
-          useGridLayout ? 'grid gap-x-10 gap-y-14 md:grid-cols-2' : 'flex flex-col gap-14 lg:gap-16'
-        )}
+        class="not-prose mt-6 grid border-t border-l border-border md:grid-cols-2 [&>*]:border-r [&>*]:border-b [&>*]:border-border"
       >
-        {#each filteredProjects as project (project.id)}
-          <ProjectItem
-            id={project.id}
-            title={project.title}
-            tags={project.tags}
-            linkTags={project.linkTags}
-            awards={project.awards}
-            demo={project.demo}
-            figureNumber={figureNumbers.get(project.id)}
-            class={cn(
-              useGridLayout && project.grid?.span !== 1 && 'md:col-span-2',
-              project.layout?.class
-            )}
-            demoClass={project.layout?.demoClass}
-            contentClass={project.layout?.contentClass}
-          >
-            <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-            {@html project.description}
-          </ProjectItem>
+        {#each cells as cell ('filler' in cell ? cell.filler : cell.project.id)}
+          {#if 'filler' in cell}
+            <div class="max-md:hidden" aria-hidden="true"></div>
+          {:else}
+            <ProjectCard
+              project={cell.project}
+              figureNumber={figureNumbers.get(cell.project.id) ?? 0}
+              wide={cell.wide}
+              class={cn(cell.wide && 'md:col-span-2')}
+            />
+          {/if}
         {/each}
       </div>
       {#if children}
-        <div class="not-prose mt-12">
+        <div class="not-prose mt-10">
           {@render children()}
         </div>
       {/if}

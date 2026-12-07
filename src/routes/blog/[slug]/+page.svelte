@@ -79,10 +79,10 @@
 <Layout {tocItems}>
   <Block>
     <article>
-      <header class="not-prose mb-10 max-w-measure sm:mb-12">
+      <header class="not-prose mb-8 max-w-measure sm:mb-10">
         <a
           href="/blog"
-          class="group mb-8 inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-primary"
+          class="group mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-primary"
         >
           <Icon
             src={FiArrowLeft}
@@ -93,19 +93,16 @@
         </a>
         <h1 class="page-title">{title}</h1>
         {#if description}
-          <p class="mt-4 text-lg leading-relaxed text-muted">{description}</p>
+          <p class="mt-3 text-lg leading-relaxed text-muted">{description}</p>
         {/if}
-        <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
+        <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
           {#if formattedDate}
             <time datetime={data.meta?.date}>{formattedDate}</time>
-            <span aria-hidden="true">&middot;</span>
           {/if}
-          <span>{data.readingMinutes} min read</span>
           {#if data.meta?.tags?.length}
-            <span aria-hidden="true">&middot;</span>
             <ul class="flex flex-wrap gap-1.5">
               {#each data.meta.tags as tag (tag)}
-                <li><Tag {tag} /></li>
+                <li class="flex"><Tag {tag} /></li>
               {/each}
             </ul>
           {/if}
@@ -115,7 +112,7 @@
       {#if tocItems.length}
         <details
           bind:open={tocOpen}
-          class="not-prose group mb-10 max-w-measure border border-border bg-background/60 lg:hidden"
+          class="not-prose group mb-8 max-w-measure border border-border bg-background/60 lg:hidden"
         >
           <summary
             class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium text-primary [&::-webkit-details-marker]:hidden"
@@ -133,13 +130,13 @@
         </details>
       {/if}
 
-      <div class="article-prose prose max-w-none">
+      <div class="article-prose prose max-w-measure">
         {#if data.content}
           <data.content />
         {/if}
       </div>
 
-      <footer class="not-prose mt-16 max-w-measure">
+      <footer class="not-prose mt-12 max-w-measure">
         <p
           class="border border-border bg-background/60 px-5 py-4 text-sm leading-relaxed text-muted"
         >

@@ -53,7 +53,7 @@
       />
       Library
     </a>
-    <div class="not-prose mt-8 flex flex-col items-start gap-8 sm:flex-row sm:gap-12">
+    <div class="not-prose mt-6 flex flex-col items-start gap-6 sm:flex-row sm:gap-10">
       <div
         class="book-cover relative aspect-[2/3] w-44 shrink-0 sm:w-56"
         style:view-transition-name={`book-${data.book.slug}`}

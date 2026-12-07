@@ -10,7 +10,7 @@
 
 <a
   href="/blog/{post.slug}"
-  class="group -mx-4 flex flex-col gap-1 px-4 py-4 transition-colors hover:bg-background sm:flex-row sm:gap-6"
+  class="group -mx-4 flex flex-col gap-1 px-4 py-3 transition-colors hover:bg-background sm:flex-row sm:gap-6"
 >
   <time datetime={post.date} class="shrink-0 pt-0.5 text-sm text-muted tabular-nums sm:w-16">
     {date}

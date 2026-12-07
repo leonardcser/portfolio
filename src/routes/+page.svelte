@@ -20,19 +20,11 @@
 
   const journeyItems = [
     {
-      logo: '/images/logo_epfl.png',
-      logoClass: 'w-18',
-      title: 'École Polytechnique Fédérale de Lausanne (EPFL)',
+      logo: '/images/logo_heig-vd.png',
+      title: 'HEIG-VD',
       description:
-        'I discovered my passion for computer science here at EPFL. I studied OOP in Java and Numerical Computation.',
-      date: '2020 - 2023',
-    },
-    {
-      logo: '/images/logo_epflentrepreneurclub.png',
-      title: 'EPFL Entrepreneur Club',
-      description:
-        'During my studies, I was a member of the EPFL Entrepreneur Club where I was able to learn from and collaborate with other entrepreneurs.',
-      date: '2021 - 2023',
+        'I am currently studying at HEIG-VD in order to deepen my knowledge in machine learning. I am also working as a student assistant working on various ML and MLOps projects.',
+      date: '2023 - Present',
     },
     {
       logo: '/images/logo_scrapeout.png',
@@ -43,11 +35,19 @@
       date: '2021 - 2023',
     },
     {
-      logo: '/images/logo_heig-vd.png',
-      title: 'HEIG-VD',
+      logo: '/images/logo_epflentrepreneurclub.png',
+      title: 'EPFL Entrepreneur Club',
       description:
-        'I am currently studying at HEIG-VD in order to deepen my knowledge in machine learning. I am also working as a student assistant working on various ML and MLOps projects.',
-      date: '2023 - Present',
+        'During my studies, I was a member of the EPFL Entrepreneur Club where I was able to learn from and collaborate with other entrepreneurs.',
+      date: '2021 - 2023',
+    },
+    {
+      logo: '/images/logo_epfl.png',
+      logoClass: 'w-18',
+      title: 'École Polytechnique Fédérale de Lausanne (EPFL)',
+      description:
+        'I discovered my passion for computer science here at EPFL. I studied OOP in Java and Numerical Computation.',
+      date: '2020 - 2023',
     },
   ];
 
@@ -112,10 +112,11 @@
 <Layout {tocItems}>
   <Block>
     <h1>Hello.</h1>
-    <p class="lead">
-      Welcome to my portfolio! I'm an <strong>ML and software</strong> student based in Switzerland
-      <SwissFlag class="mb-0.5 inline size-3.5 align-baseline" />. I love working on problems and I
-      am a curious learner.
+    <p>
+      Welcome to my portfolio! I'm an <strong>ML and software</strong> student based in
+      <span class="whitespace-nowrap">
+        Switzerland <SwissFlag class="inline-block size-[0.72em] align-baseline" />.
+      </span> I love working on problems and I am a curious learner.
     </p>
     <p>
       You can find more technical details of my projects on my
@@ -139,7 +140,6 @@
     sectionId="projects"
     sectionTitle="Projects"
     {figureNumbers}
-    useGridLayout
   >
     <a
       href="/projects"

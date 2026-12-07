@@ -3,7 +3,7 @@ import { IoNewspaper } from 'svelte-icons-pack/io';
 import { LuGlobe } from 'svelte-icons-pack/lu';
 import type { IconType } from 'svelte-icons-pack';
 
-export interface ProjectLinkTag {
+export interface ProjectLink {
   label: string;
   href: string;
   icon?: IconType;
@@ -13,13 +13,8 @@ export interface ProjectDemo {
   type: 'image' | 'video';
   src: string;
   description: string;
-  class?: string;
-}
-
-export interface ProjectLayout {
-  class?: string;
-  demoClass?: string;
-  contentClass?: string;
+  /** CSS object-position used when the media is cropped, e.g. 'top' or 'left' */
+  focus?: string;
 }
 
 export interface GridConfig {
@@ -30,12 +25,11 @@ export interface Project {
   id: string;
   title: string;
   tags: string[];
-  linkTags?: ProjectLinkTag[];
+  links?: ProjectLink[];
   awards?: string[];
   description: string;
   demo?: ProjectDemo;
-  layout?: ProjectLayout;
-  grid?: GridConfig; // Grid layout configuration for /projects page
+  grid?: GridConfig; // Card width in the grid layout
   category: 'professional' | 'personal';
 }
 
@@ -45,7 +39,7 @@ export const allProjects: Project[] = [
     id: 'greenland-lakes',
     title: 'Greenland Supraglacial Lakes Detection',
     tags: ['MLOps', 'PyTorch', 'DVC'],
-    linkTags: [
+    links: [
       {
         label: 'GitHub',
         href: 'https://github.com/swiss-ai-center/giscup2023-resnet-unet',
@@ -65,10 +59,6 @@ export const allProjects: Project[] = [
       src: '/images/lakes.png',
       description:
         'Satellite imagery showing supraglacial lake segmentation results on Greenland ice sheet',
-      class: 'h-40 w-full object-cover',
-    },
-    layout: {
-      demoClass: 'w-full',
     },
     category: 'professional',
   },
@@ -76,14 +66,14 @@ export const allProjects: Project[] = [
     id: 'dafthunk',
     title: 'Dafthunk',
     tags: ['React', 'Hono', 'Cloudflare'],
-    linkTags: [
+    links: [
       {
         label: 'GitHub',
         href: 'https://github.com/dafthunk-com/dafthunk',
         icon: BsGithub,
       },
       {
-        label: 'Vist Site',
+        label: 'Visit Site',
         href: 'https://dafthunk.com',
         icon: LuGlobe,
       },
@@ -101,7 +91,7 @@ export const allProjects: Project[] = [
     id: 'mlops-guide',
     title: 'A Guide To MLOps',
     tags: ['DVC', 'GCP', 'BentoML', 'LabelStudio', 'Kubernetes'],
-    linkTags: [
+    links: [
       {
         label: 'GitHub',
         href: 'https://github.com/swiss-ai-center/a-guide-to-mlops',
@@ -126,7 +116,7 @@ export const allProjects: Project[] = [
     id: 'license-plate',
     title: 'Swiss License Plate Detection',
     tags: ['MLOps', 'PyTorch', 'Kubernetes', 'DVC'],
-    linkTags: [
+    links: [
       {
         label: 'GitHub',
         href: 'https://github.com/swiss-ai-center/pytorch-license-plate-with-mlops',
@@ -139,21 +129,82 @@ export const allProjects: Project[] = [
       type: 'image',
       src: '/images/license_plate.png',
       description: 'DVC pipeline DAG for Swiss license plate detection and OCR model training',
-    },
-    layout: {
-      class: 'grid-cols-5 items-center gap-10 sm:grid',
-      demoClass: 'col-span-2',
-      contentClass: 'col-span-3',
+      focus: 'top',
     },
     category: 'professional',
   },
 
   // Personal Projects
   {
+    id: 'smelt',
+    title: 'smelt',
+    tags: ['Rust', 'TUI'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/leonardcser/smelt',
+        icon: BsGithub,
+      },
+    ],
+    description:
+      'A Rust TUI coding agent that connects to any OpenAI-compatible API (Ollama, OpenAI, etc.). Features configurable tool permissions, multiple modes (Normal, Plan, Apply, Yolo), session persistence, fuzzy history search, and vim mode.',
+    demo: {
+      type: 'image',
+      src: '/images/smelt/demo.gif',
+      description: 'smelt TUI coding assistant running in the terminal',
+    },
+    category: 'personal',
+  },
+  {
+    id: 'code-llm',
+    title: 'CodeLLM',
+    tags: ['PyTorch', 'C++', 'Transformers', 'Lightning', 'DVC'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/leonardcser/code-llm',
+        icon: BsGithub,
+      },
+    ],
+    description:
+      'Training a code completion language model from scratch based on Qwen3 architecture using a custom BPE tokenizer implemented in C++. The model achieves 496 tokens/second inference on NVIDIA RTX 5070 Ti and converges to under 10 perplexity on Python code.',
+    demo: {
+      type: 'image',
+      src: '/images/code-llm-perplexity.png',
+      description:
+        'Training metrics showing model perplexity converging below 10 on Python code dataset',
+      focus: 'left',
+    },
+    grid: { span: 1 },
+    category: 'personal',
+  },
+  {
+    id: 'cursortab',
+    title: 'cursortab.nvim',
+    tags: ['Lua', 'Go', 'Neovim'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/leonardcser/cursortab.nvim',
+        icon: BsGithub,
+      },
+    ],
+    description:
+      'A Neovim plugin for edit completions and cursor position predictions. Supports custom models and integrations with Zeta and SweepAI backends.',
+    demo: {
+      type: 'image',
+      src: '/images/cursortab.gif',
+      description: 'cursortab.nvim demo showing edit completions and cursor predictions in Neovim',
+      focus: 'top',
+    },
+    grid: { span: 1 },
+    category: 'personal',
+  },
+  {
     id: 'fieldnode',
     title: 'FieldNode',
     tags: ['KiCad', 'PCB', 'ESP32', 'ESPHome'],
-    linkTags: [
+    links: [
       {
         label: 'GitHub',
         href: 'https://github.com/leonardcser/fieldnode',
@@ -171,74 +222,10 @@ export const allProjects: Project[] = [
     category: 'personal',
   },
   {
-    id: 'code-llm',
-    title: 'CodeLLM',
-    tags: ['PyTorch', 'C++', 'Transformers', 'Lightning', 'DVC'],
-    linkTags: [
-      {
-        label: 'GitHub',
-        href: 'https://github.com/leonardcser/code-llm',
-        icon: BsGithub,
-      },
-    ],
-    description:
-      'Training a code completion language model from scratch based on Qwen3 architecture using a custom BPE tokenizer implemented in C++. The model achieves 496 tokens/second inference on NVIDIA RTX 5070 Ti and converges to under 10 perplexity on Python code.',
-    demo: {
-      type: 'image',
-      src: '/images/code-llm-perplexity.png',
-      description:
-        'Training metrics showing model perplexity converging below 10 on Python code dataset',
-      class: 'h-40 w-full object-cover',
-    },
-    grid: { span: 1 },
-    category: 'personal',
-  },
-  {
-    id: 'cursortab',
-    title: 'cursortab.nvim',
-    tags: ['Lua', 'Go', 'Neovim'],
-    linkTags: [
-      {
-        label: 'GitHub',
-        href: 'https://github.com/leonardcser/cursortab.nvim',
-        icon: BsGithub,
-      },
-    ],
-    description:
-      'A Neovim plugin for edit completions and cursor position predictions. Supports custom models and integrations with Zeta and SweepAI backends.',
-    demo: {
-      type: 'image',
-      src: '/images/cursortab.gif',
-      description: 'cursortab.nvim demo showing edit completions and cursor predictions in Neovim',
-    },
-    grid: { span: 1 },
-    category: 'personal',
-  },
-  {
-    id: 'smelt',
-    title: 'smelt',
-    tags: ['Rust', 'TUI'],
-    linkTags: [
-      {
-        label: 'GitHub',
-        href: 'https://github.com/leonardcser/smelt',
-        icon: BsGithub,
-      },
-    ],
-    description:
-      'A Rust TUI coding agent that connects to any OpenAI-compatible API (Ollama, OpenAI, etc.). Features configurable tool permissions, multiple modes (Normal, Plan, Apply, Yolo), session persistence, fuzzy history search, and vim mode.',
-    demo: {
-      type: 'image',
-      src: '/images/smelt/demo.gif',
-      description: 'smelt TUI coding assistant running in the terminal',
-    },
-    category: 'personal',
-  },
-  {
     id: 'agent-mux',
     title: 'agent-mux',
     tags: ['Go', 'TUI', 'tmux'],
-    linkTags: [
+    links: [
       {
         label: 'GitHub',
         href: 'https://github.com/leonardcser/agent-mux',
@@ -251,6 +238,7 @@ export const allProjects: Project[] = [
       type: 'image',
       src: '/images/agent-mux.gif',
       description: 'agent-mux TUI showing multiplexed AI coding agent sessions in tmux',
+      focus: 'top',
     },
     grid: { span: 1 },
     category: 'personal',
@@ -259,7 +247,7 @@ export const allProjects: Project[] = [
     id: 'mathsnip',
     title: 'MathSnip',
     tags: ['Swift', 'SwiftUI', 'CoreML', 'PyTorch'],
-    linkTags: [
+    links: [
       {
         label: 'GitHub',
         href: 'https://github.com/leonardcser/mathsnip',
@@ -272,7 +260,7 @@ export const allProjects: Project[] = [
       type: 'image',
       src: '/images/mathsnip.png',
       description: 'MathSnip macOS menu bar app for converting mathematical equations to LaTeX',
-      class: 'h-40 w-full object-cover',
+      focus: 'top',
     },
     grid: { span: 1 },
     category: 'personal',
@@ -281,7 +269,7 @@ export const allProjects: Project[] = [
     id: 'texttap',
     title: 'TextTap',
     tags: ['Swift', 'WhisperKit', 'macOS'],
-    linkTags: [
+    links: [
       {
         label: 'GitHub',
         href: 'https://github.com/leonardcser/texttap',
@@ -302,7 +290,7 @@ export const allProjects: Project[] = [
     id: 'memsched',
     title: 'MEMsched',
     tags: ['Typescript', 'SvelteKit', 'Stripe', 'SQLite', 'Cloudflare'],
-    linkTags: [
+    links: [
       {
         label: 'GitHub',
         href: 'https://github.com/memsched/memsched',
@@ -320,6 +308,7 @@ export const allProjects: Project[] = [
       type: 'video',
       src: '/videos/memsched',
       description: 'MEMsched platform demo showing live widget creation and progress tracking',
+      focus: 'top',
     },
     category: 'personal',
   },
@@ -327,7 +316,7 @@ export const allProjects: Project[] = [
     id: 'commit',
     title: 'commit.',
     tags: ['Figma', 'Expo', 'Hono', 'Stripe', 'Cloudflare', 'HEIG-VD'],
-    linkTags: [
+    links: [
       {
         label: 'GitHub',
         href: 'https://github.com/getcommitapp/commit',
@@ -345,6 +334,7 @@ export const allProjects: Project[] = [
       type: 'video',
       src: '/videos/commit',
       description: 'commit. app demo showing goal creation with financial accountability feature',
+      focus: 'top',
     },
     category: 'personal',
   },
@@ -397,7 +387,7 @@ export const allProjects: Project[] = [
     id: 'pacman',
     title: 'Pac-Man',
     tags: ['Java', 'EPFL'],
-    linkTags: [
+    links: [
       {
         label: 'GitHub',
         href: 'https://github.com/leonardcser/CS107-MP2-2020-V2',
@@ -419,7 +409,7 @@ export const allProjects: Project[] = [
     id: 'mcp-nvim-lsp',
     title: 'mcp-nvim-lsp',
     tags: ['Lua', 'Go'],
-    linkTags: [
+    links: [
       {
         label: 'GitHub',
         href: 'https://github.com/leonardcser/nvim-lsp-mcp',
@@ -434,7 +424,7 @@ export const allProjects: Project[] = [
     id: 'wpm-tracker',
     title: 'wpm-tracker.nvim',
     tags: ['Lua', 'Neovim'],
-    linkTags: [
+    links: [
       {
         label: 'GitHub',
         href: 'https://github.com/leonardcser/wpm-tracker.nvim',
@@ -449,7 +439,7 @@ export const allProjects: Project[] = [
     id: 'nvim-tree-crossclip',
     title: 'nvim-tree-crossclip.nvim',
     tags: ['Lua', 'Neovim'],
-    linkTags: [
+    links: [
       {
         label: 'GitHub',
         href: 'https://github.com/leonardcser/nvim-tree-crossclip.nvim',
@@ -464,7 +454,7 @@ export const allProjects: Project[] = [
     id: 'web-mcp',
     title: 'web-mcp',
     tags: ['Go', 'MCP'],
-    linkTags: [
+    links: [
       {
         label: 'GitHub',
         href: 'https://github.com/leonardcser/web-mcp',
@@ -478,7 +468,7 @@ export const allProjects: Project[] = [
     id: 'vite-react-ssr',
     title: 'vite-react-head-ssr',
     tags: ['React', 'Vite'],
-    linkTags: [
+    links: [
       {
         label: 'GitHub',
         href: 'https://github.com/leonardcser/vite-react-head-ssr',

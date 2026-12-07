@@ -102,12 +102,12 @@
 <Layout {tocItems}>
   <Block>
     <h1>All Projects</h1>
-    <p class="lead">
+    <p>
       A complete collection of my professional work and personal projects. For featured highlights,
       visit the <a href="/">homepage</a>.
     </p>
 
-    <div class="not-prose mt-8" role="group" aria-label="Filter by category">
+    <div class="not-prose mt-6" role="group" aria-label="Filter by category">
       <div class="mb-3 flex items-baseline gap-3 text-sm">
         <span class="font-medium text-primary">Filter by category</span>
         <span class="text-muted tabular-nums">
@@ -150,7 +150,6 @@
     sectionTitle="Projects"
     {figureNumbers}
     {visibleProjectIds}
-    useGridLayout
   />
 
   {#if filteredProjects.length === 0}

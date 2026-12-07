@@ -17,7 +17,7 @@
 <main class="page-frame flex flex-1 flex-col border-border bg-card md:border-x">
   <div
     class={cn(
-      'flex-1 page-inset py-10 sm:py-12 lg:py-16',
+      'flex-1 page-inset py-8 sm:py-10 lg:py-12',
       tocItems.length && 'lg:grid lg:grid-cols-[var(--spacing-rail)_minmax(0,1fr)] lg:gap-x-14',
       className
     )}

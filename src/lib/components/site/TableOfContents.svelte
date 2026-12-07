@@ -18,6 +18,10 @@
 
   let activeId = $state('');
 
+  /** Set while a clicked link scrolls into view; the scroll spy waits until it settles. */
+  let followTimer: ReturnType<typeof setTimeout> | undefined;
+  const SETTLE_MS = 150;
+
   const activeSectionId = $derived(
     items.find(
       (item) => item.id === activeId || item.subsections?.some((sub) => sub.id === activeId)
@@ -33,6 +37,7 @@
 
     const update = () => {
       frame = 0;
+      if (followTimer) return;
       const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
       const line = offset + 8;
       const atBottom =
@@ -49,8 +54,19 @@
     };
 
     const schedule = () => {
+      if (followTimer) {
+        clearTimeout(followTimer);
+        followTimer = setTimeout(settle, SETTLE_MS);
+        return;
+      }
       if (!frame) frame = requestAnimationFrame(update);
     };
+
+    const settle = () => {
+      followTimer = undefined;
+      update();
+    };
+    settleFollow = settle;
 
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
@@ -58,6 +74,7 @@
 
     return () => {
       cancelAnimationFrame(frame);
+      clearTimeout(followTimer);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
@@ -69,13 +86,20 @@
     window.dispatchEvent(new Event('scroll'));
   });
 
+  let settleFollow = () => {};
+
   function follow(event: MouseEvent, id: string) {
     const el = document.getElementById(id);
     if (!el) return;
     event.preventDefault();
-    el.scrollIntoView({ block: 'start' });
+    el.scrollIntoView({
+      block: 'start',
+      behavior: prefersReducedMotion.current ? 'auto' : 'smooth',
+    });
     history.replaceState(history.state, '', `#${id}`);
     activeId = id;
+    clearTimeout(followTimer);
+    followTimer = setTimeout(settleFollow, SETTLE_MS);
     onnavigate?.();
   }
 </script>

@@ -8,7 +8,7 @@
   let { items }: Props = $props();
 </script>
 
-<ol class="not-prose mt-8 space-y-9">
+<ol class="not-prose mt-6 space-y-6">
   {#each items as item (item.title)}
     <TimelineItem {...item} />
   {/each}
