@@ -3,7 +3,7 @@
   import { cn } from '#lib/utils.ts';
   import { page } from '$app/state';
   import { Icon } from 'svelte-icons-pack';
-  import { IoClose } from 'svelte-icons-pack/io';
+  import { LuX } from 'svelte-icons-pack/lu';
 
   interface Props {
     open: boolean;
@@ -51,7 +51,7 @@
       class="-me-2 grid size-10 place-items-center text-primary"
       aria-label="Close menu"
     >
-      <Icon src={IoClose} size={22} />
+      <Icon src={LuX} size={20} />
     </button>
   </div>
 

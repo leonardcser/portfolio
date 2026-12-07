@@ -5,7 +5,7 @@
   import ThemeToggle from './ThemeToggle.svelte';
   import NavMenu from './NavMenu.svelte';
   import { Icon } from 'svelte-icons-pack';
-  import { IoMenu } from 'svelte-icons-pack/io';
+  import { LuMenu } from 'svelte-icons-pack/lu';
   import { page } from '$app/state';
 
   let navMenuOpen = $state(false);
@@ -64,7 +64,7 @@
         aria-label="Open menu"
         aria-expanded={navMenuOpen}
       >
-        <Icon src={IoMenu} size={20} />
+        <Icon src={LuMenu} size={20} />
       </button>
     </div>
   </div>

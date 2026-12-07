@@ -292,6 +292,27 @@ export const allProjects: Project[] = [
     },
   },
   {
+    id: 'localagent',
+    title: 'localagent',
+    period: [2026],
+    tags: ['Go', 'Svelte', 'SQLite'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/leonardcser/localagent',
+        icon: BsGithub,
+      },
+    ],
+    description:
+      'A personal AI agent with a web app for chat, tasks, a calendar, links and images. A Go gateway talks to any OpenAI-compatible model, a local Ollama by default, and serves the web app.',
+    demo: {
+      type: 'image',
+      src: '/images/localagent.png',
+      description: 'localagent web app showing the calendar week view with tasks and time blocks',
+      focus: 'left top',
+    },
+  },
+  {
     id: 'mathsnip',
     title: 'MathSnip',
     period: [2026],
@@ -511,7 +532,7 @@ export const allProjects: Project[] = [
   },
 ];
 
-export const featuredProjectIds = ['smelt', 'cursortab', 'harness-lab', 'mlops-guide'];
+export const featuredProjectIds = ['smelt', 'harness-lab', 'cursortab', 'mlops-guide'];
 
 export function getFeaturedProjects(): Project[] {
   return featuredProjectIds
@@ -550,6 +571,7 @@ export const projectCategories: ProjectCategory[] = [
       'mathsnip',
       'texttap',
       'slither-rl',
+      'localagent',
     ],
   },
   {
