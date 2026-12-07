@@ -2,9 +2,9 @@
   import { links } from '#lib/data/nav.ts';
 </script>
 
-<footer class="page-frame border-border bg-card md:border-x">
+<footer class="page-frame">
   <div
-    class="flex flex-col gap-3 border-t border-border page-inset py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between"
+    class="flex flex-col gap-3 page-inset py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between"
   >
     <p>&copy; {new Date().getFullYear()} Leonard Cseres.</p>
     <ul class="flex flex-wrap gap-x-5 gap-y-2">

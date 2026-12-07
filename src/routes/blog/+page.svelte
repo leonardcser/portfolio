@@ -2,8 +2,6 @@
   import Layout from '#lib/components/site/Layout.svelte';
   import Block from '#lib/components/ui/Block.svelte';
   import BlogItem from '#lib/components/site/BlogItem.svelte';
-  import { Icon } from 'svelte-icons-pack';
-  import { FiRss } from 'svelte-icons-pack/fi';
   import { SITE_URL, SITE_NAME } from '#lib/constants.ts';
 
   let { data } = $props();
@@ -49,22 +47,11 @@
 
 <Layout>
   <Block>
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <h1>Blog</h1>
-        <p class="mb-0!">Thoughts on software engineering, design, and technology.</p>
-      </div>
-      <a
-        href="/rss.xml"
-        target="_blank"
-        rel="noopener noreferrer"
-        data-umami-event="blog-rss"
-        class="not-prose inline-flex h-8 items-center gap-1.5 border border-border px-3 text-[0.8125rem] font-medium text-muted transition-colors hover:border-muted/60 hover:text-primary"
-      >
-        <Icon src={FiRss} size={13} />
-        RSS
-      </a>
-    </div>
+    <h1>Blog</h1>
+    <p>
+      Thoughts on software engineering, design, and technology. Follow along with
+      <a href="/rss.xml" data-umami-event="blog-rss">RSS</a>.
+    </p>
 
     {#if data.posts.length > 0}
       <div class="not-prose mt-10 space-y-8">

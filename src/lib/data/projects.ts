@@ -53,7 +53,7 @@ export const allProjects: Project[] = [
     ],
     awards: ['1st Place ACM SIGSPATIAL 2023'],
     description:
-      'This project was part of a ACM SIGSPATIAL competition. We segmented supraglacial lakes in Greenland using satellite images. We worked in a team of 5 at <strong class="text-red-600">HEIG-VD</strong> and obtained 1st place.',
+      'This project was part of a ACM SIGSPATIAL competition. We segmented supraglacial lakes in Greenland using satellite images. We worked in a team of 5 at <strong>HEIG-VD</strong> and obtained 1st place.',
     demo: {
       type: 'image',
       src: '/images/lakes.png',
@@ -124,7 +124,7 @@ export const allProjects: Project[] = [
       },
     ],
     description:
-      'This project was part of research into Machine Learning Operations (MLOps) at <strong class="text-red-600">HEIG-VD</strong>. It is comprised of two models: one for detecting the license plate and another for recognizing the characters. The key feature is a custom license plate generator in order to train on synthetic data.',
+      'This project was part of research into Machine Learning Operations (MLOps) at <strong>HEIG-VD</strong>. It is comprised of two models: one for detecting the license plate and another for recognizing the characters. The key feature is a custom license plate generator in order to train on synthetic data.',
     demo: {
       type: 'image',
       src: '/images/license_plate.png',
@@ -329,7 +329,7 @@ export const allProjects: Project[] = [
       },
     ],
     description:
-      'Developed an application for creating goals with money on the line. We built the project in 3 weeks during the PDG (projet de groupe) class at <strong class="text-red-600">HEIG-VD</strong> in a group of 4.',
+      'Developed an application for creating goals with money on the line. We built the project in 3 weeks during the PDG (projet de groupe) class at <strong>HEIG-VD</strong> in a group of 4.',
     demo: {
       type: 'video',
       src: '/videos/commit',
@@ -396,7 +396,7 @@ export const allProjects: Project[] = [
     ],
     awards: ['1st Place EPFL'],
     description:
-      'Remake of the classic Pacman game. This project was done in a team of 2 for the Introduction to Programming (CS-107) course at <strong class="text-red-600">EPFL</strong>.<br />It includes all ghosts and their AI, a map editor, a leaderboard system, custom menu and more.',
+      'Remake of the classic Pacman game. This project was done in a team of 2 for the Introduction to Programming (CS-107) course at <strong>EPFL</strong>.<br />It includes all ghosts and their AI, a map editor, a leaderboard system, custom menu and more.',
     demo: {
       type: 'video',
       src: '/videos/pacman',

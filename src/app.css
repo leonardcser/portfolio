@@ -200,13 +200,24 @@
   text-decoration-color: var(--color-accent);
 }
 
-.prose .external-arrow {
+/* Text links that leave the site end in an arrow that nudges toward its target on hover. */
+.prose :where(a[href^='http']):not(:where(.not-prose, .not-prose *, :has(img, svg)))::after {
+  content: '';
   display: inline-block;
-  margin-left: 0.1em;
-  font-size: 0.75em;
-  vertical-align: 0.35em;
-  line-height: 0;
-  text-decoration: none;
+  width: 0.75em;
+  height: 0.75em;
+  margin-left: 0.05em;
+  background-color: var(--color-muted);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transition:
+    translate 150ms,
+    background-color 120ms;
+}
+
+.prose :where(a[href^='http']):not(:where(.not-prose, .not-prose *, :has(img, svg))):hover::after {
+  translate: 1px -1px;
+  background-color: var(--color-accent);
 }
 
 .prose :where(strong):not(:where(.not-prose, .not-prose *)) {

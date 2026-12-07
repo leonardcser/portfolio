@@ -12,7 +12,7 @@
 </script>
 
 <header
-  class="fixed inset-x-0 top-0 z-30 h-header border-b border-border bg-background/85 backdrop-blur-md supports-[not(backdrop-filter:blur(0))]:bg-background"
+  class="fixed inset-x-0 top-0 z-30 h-header bg-background/85 backdrop-blur-md supports-[not(backdrop-filter:blur(0))]:bg-background"
 >
   <div class="page-frame h-full md:border-x md:border-transparent">
     <div class="flex h-full items-center gap-6 page-inset">

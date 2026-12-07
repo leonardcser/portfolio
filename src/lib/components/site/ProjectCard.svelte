@@ -37,7 +37,10 @@
     >
       {project.title}
     </h3>
-    <p class="mt-1.5 max-w-measure text-[0.9375rem] leading-relaxed text-muted" itemprop="abstract">
+    <p
+      class="mt-1.5 max-w-measure text-[0.9375rem] leading-relaxed text-muted [&_strong]:font-medium [&_strong]:text-body"
+      itemprop="abstract"
+    >
       <!-- eslint-disable-next-line svelte/no-at-html-tags -->
       {@html project.description}
     </p>

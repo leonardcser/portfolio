@@ -14,10 +14,10 @@
   let { tocItems = [], class: className, children }: Props = $props();
 </script>
 
-<main class="page-frame flex flex-1 flex-col border-border bg-card md:border-x">
+<main class="page-frame flex flex-col border-b border-border bg-card md:mt-6 md:border lg:mt-8">
   <div
     class={cn(
-      'flex-1 page-inset py-8 sm:py-10 lg:py-12',
+      'page-inset py-8 sm:py-10 lg:py-12',
       tocItems.length && 'lg:grid lg:grid-cols-[var(--spacing-rail)_minmax(0,1fr)] lg:gap-x-14',
       className
     )}
