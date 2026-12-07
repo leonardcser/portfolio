@@ -10,5 +10,5 @@
 </script>
 
 <div class="mt-1 text-muted">
-  Range of 3 runs: <span class="font-mono">{fmt(stat.min)} to {fmt(stat.max)}</span>
+  Range of 3 runs: <span class="tabular-nums">{fmt(stat.min)} to {fmt(stat.max)}</span>
 </div>

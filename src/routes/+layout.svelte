@@ -43,8 +43,11 @@
 
 <ModeWatcher />
 <MediaPreview />
-<Header />
-<div class="flex min-h-svh flex-col pt-header">
-  {@render children?.()}
+<!-- A sheet on a desk: the page starts at the top and ends with its content. -->
+<div class="flex min-h-svh flex-col">
+  <div class="page-frame flex flex-col border-b border-border bg-card md:border-x">
+    <Header />
+    {@render children?.()}
+  </div>
   <Footer />
 </div>

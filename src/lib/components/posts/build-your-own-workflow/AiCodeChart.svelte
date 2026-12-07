@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Figure from '#lib/components/charts/Figure.svelte';
+
   const data = [
     { x: 0, y: 0 },
     { x: 2, y: 0 },
@@ -57,95 +59,73 @@
   const labelY = sy(10);
 </script>
 
-<svg viewBox="0 0 {width} {height}" class="w-full">
-  <!-- Clip to plot area so line/fill don't overflow into text above -->
-  <defs>
-    <clipPath id="plot-clip">
-      <rect x={0} y={padding.top} width={width * 2} height={plotH} />
-    </clipPath>
-  </defs>
-
-  <!-- Vertical grid lines at year marks -->
-  {#each yearTicks as tick (tick.label)}
-    <line
-      x1={sx(tick.x)}
-      y1={padding.top}
-      x2={sx(tick.x)}
-      y2={sy(yMin)}
-      class="stroke-border"
-      stroke-width="1"
-    />
-  {/each}
-
-  <!-- Axes: bottom and left -->
-  <line
-    x1={sx(xMin)}
-    y1={sy(yMin)}
-    x2={sx(lastPt.x)}
-    y2={sy(yMin)}
-    class="stroke-primary/30"
-    stroke-width="0.5"
-  />
-  <line
-    x1={sx(xMin)}
-    y1={sy(yMin)}
-    x2={sx(xMin)}
-    y2={padding.top}
-    class="stroke-primary/30"
-    stroke-width="0.5"
-  />
-
-  <!-- Clipped plot content -->
-  <g clip-path="url(#plot-clip)">
-    <!-- Filled area -->
-    <path d={areaPath} fill="var(--color-accent)" opacity="0.12" />
-
-    <!-- Line -->
-    <path d={linePath} fill="none" stroke="var(--color-accent)" stroke-width="2.5" />
-  </g>
-
-  <!-- Annotation markers: dashed line from top to dot, label at top with gap -->
-  {#each annotations as a (a.label)}
-    <line
-      x1={sx(a.x)}
-      y1={padding.top + 16}
-      x2={sx(a.x)}
-      y2={sy(a.y)}
-      stroke="var(--color-accent)"
-      stroke-width="1"
-      stroke-dasharray="3,3"
-      opacity="0.4"
-    />
-    <circle cx={sx(a.x)} cy={sy(a.y)} r="3.5" fill="var(--color-accent)" />
-    <text
-      x={sx(a.x)}
-      y={padding.top + 10}
-      text-anchor="middle"
-      class="fill-muted"
-      font-size="11"
-      font-style="italic"
-    >
-      {a.label}
-    </text>
-  {/each}
-
-  <!-- "Written by AI" label inside the filled area -->
-  <text
-    x={labelX}
-    y={labelY}
-    text-anchor="middle"
-    fill="var(--color-accent)"
-    font-size="13"
-    font-weight="bold"
-    opacity="1"
+<Figure caption="Share of my code written by AI, from 2025 into 2026.">
+  <svg
+    viewBox="0 0 {width} {height}"
+    class="w-full text-[12px]"
+    role="img"
+    aria-label="Share of code written by AI, rising slowly through 2025 and sharply after Opus 4.5"
   >
-    Written by AI
-  </text>
+    <!-- Clip to plot area so line/fill don't overflow into text above -->
+    <defs>
+      <clipPath id="plot-clip">
+        <rect x={0} y={padding.top} width={width * 2} height={plotH} />
+      </clipPath>
+    </defs>
 
-  <!-- Year labels -->
-  {#each yearTicks as tick (tick.label)}
-    <text x={sx(tick.x)} y={sy(yMin) + 18} text-anchor="start" class="fill-primary" font-size="12">
-      {tick.label}
+    <!-- Vertical grid lines at year marks -->
+    {#each yearTicks as tick (tick.label)}
+      <line
+        x1={sx(tick.x)}
+        y1={padding.top}
+        x2={sx(tick.x)}
+        y2={sy(yMin)}
+        class="stroke-border"
+        stroke-width="1"
+      />
+    {/each}
+
+    <!-- Axes: bottom and left -->
+    <line x1={sx(xMin)} y1={sy(yMin)} x2={sx(lastPt.x)} y2={sy(yMin)} class="stroke-border" />
+    <line x1={sx(xMin)} y1={sy(yMin)} x2={sx(xMin)} y2={padding.top} class="stroke-border" />
+
+    <!-- Clipped plot content -->
+    <g clip-path="url(#plot-clip)">
+      <!-- Filled area -->
+      <path d={areaPath} fill="var(--color-accent)" opacity="0.12" />
+
+      <!-- Line -->
+      <path d={linePath} fill="none" stroke="var(--color-accent)" stroke-width="2.5" />
+    </g>
+
+    <!-- Annotation markers: dashed line from top to dot, label at top with gap -->
+    {#each annotations as a (a.label)}
+      <line
+        x1={sx(a.x)}
+        y1={padding.top + 16}
+        x2={sx(a.x)}
+        y2={sy(a.y)}
+        stroke="var(--color-accent)"
+        stroke-width="1"
+        stroke-dasharray="3,3"
+        opacity="0.4"
+      />
+      <circle cx={sx(a.x)} cy={sy(a.y)} r="3.5" fill="var(--color-accent)" />
+      <text x={sx(a.x)} y={padding.top + 10} text-anchor="middle" class="fill-muted">
+        {a.label}
+      </text>
+    {/each}
+
+    <!-- "Written by AI" label inside the filled area -->
+    <text x={labelX} y={labelY} text-anchor="middle" class="fill-accent font-medium">
+      Written by AI
     </text>
-  {/each}
-</svg>
+
+    <!-- Year labels -->
+    {#each yearTicks as tick (tick.label)}
+      <text x={sx(tick.x)} y={sy(yMin) + 18} text-anchor="start" class="fill-muted">
+        {tick.label}
+      </text>
+    {/each}
+  </svg>
+</Figure>

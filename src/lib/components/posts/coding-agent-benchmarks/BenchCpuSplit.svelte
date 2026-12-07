@@ -36,32 +36,32 @@
       >
         <AgentLabel {id} />
         <div class="relative flex h-5 items-center gap-0.5">
-          <div class="h-full shrink-0 bg-muted" style:width={span(v.headless.median / max)}></div>
+          <div class="h-full shrink-0 bg-chart" style:width={span(v.headless.median / max)}></div>
           <div
             class="h-full shrink-0 bg-accent"
             style:width={span((v.tui.median - v.headless.median) / max)}
           ></div>
           <Whisker from={span(v.tui.min / max, '2px')} to={span(v.tui.max / max, '2px')} />
         </div>
-        <div class="text-right font-mono text-xs tabular-nums">{seconds(v.tui.median)}</div>
+        <div class="text-right text-[0.8125rem] tabular-nums">{seconds(v.tui.median)}</div>
       </div>
     {/each}
     {#if hover}
       {@const v = taskCpu[hover.id]}
       <Tip x={hover.x} y={hover.y}>
         <div class="mb-1 text-muted">{agents[hover.id].name}</div>
-        {#each [{ tone: 'bg-muted', label: 'headless', value: v.headless.median }, { tone: 'bg-accent', label: 'TUI', value: v.tui.median - v.headless.median }] as part (part.label)}
+        {#each [{ tone: 'bg-chart', label: 'headless', value: v.headless.median }, { tone: 'bg-accent', label: 'TUI', value: v.tui.median - v.headless.median }] as part (part.label)}
           <div class="flex items-center justify-between gap-4">
             <span class="inline-flex items-center gap-1.5">
               <i class="inline-block size-2.5 {part.tone}"></i>
               {part.label}
             </span>
-            <span class="font-mono">{seconds(part.value)}</span>
+            <span class="tabular-nums">{seconds(part.value)}</span>
           </div>
         {/each}
         <div class="mt-1 flex justify-between gap-4 border-t border-border pt-1">
           <span>total</span>
-          <span class="font-mono">{seconds(v.tui.median)}</span>
+          <span class="tabular-nums">{seconds(v.tui.median)}</span>
         </div>
         <Spread stat={v.tui} fmt={seconds} />
       </Tip>

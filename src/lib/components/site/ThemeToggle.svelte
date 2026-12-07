@@ -23,7 +23,7 @@
 <button
   onclick={toggleMode}
   class={cn(
-    'theme-toggle -me-2 grid size-9 place-items-center text-muted transition-colors hover:text-primary',
+    'theme-toggle grid size-9 place-items-center text-muted transition-colors hover:text-primary',
     className
   )}
   aria-label={mode.current === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}

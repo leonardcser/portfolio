@@ -30,15 +30,15 @@
         onpointerleave={() => (hover = null)}
       >
         <AgentLabel {id} />
-        <div class="font-mono text-[11px] text-muted">{agents[id].language}</div>
+        <div class="text-xs text-muted">{agents[id].language}</div>
         <div class="relative flex h-5 items-center">
           <div
-            class="h-full shrink-0 {id === 'opencode' ? 'bg-accent' : 'bg-muted'}"
+            class="h-full shrink-0 {id === 'opencode' ? 'bg-accent' : 'bg-chart'}"
             style:width={span(m.median / max)}
           ></div>
           <Whisker from={span(m.min / max)} to={span(m.max / max)} />
         </div>
-        <div class="text-right font-mono text-xs tabular-nums">{mib(m.median)}</div>
+        <div class="text-right text-[0.8125rem] tabular-nums">{mib(m.median)}</div>
       </div>
     {/each}
     {#if hover}
@@ -47,7 +47,7 @@
         <div class="mb-1 text-muted">{agents[hover.id].name}, {agents[hover.id].language}</div>
         <div class="flex justify-between gap-4">
           <span>memory</span>
-          <span class="font-mono">{mib(m.median)}</span>
+          <span class="tabular-nums">{mib(m.median)}</span>
         </div>
         <Spread stat={m} fmt={mib} />
       </Tip>

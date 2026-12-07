@@ -7,16 +7,20 @@
   interface Props {
     demo: ProjectDemo;
     figureNumber: number;
-    /** Crop the media to fill the frame, whose size the caller sets (e.g. an aspect ratio) */
+    /** Fill the frame, whose size the caller sets (e.g. an aspect ratio) */
     cover?: boolean;
     class?: string;
   }
 
   const { demo, figureNumber, cover = false, class: className }: Props = $props();
 
-  const mediaClass = $derived(
-    cover ? 'h-full object-cover object-[var(--media-focus,center)]' : undefined
-  );
+  /** Media with a matte fits whole inside the frame; other media is cropped to fill it. */
+  const mediaClass = $derived.by(() => {
+    if (!cover) return undefined;
+    return demo.matte
+      ? 'h-full object-contain'
+      : 'h-full object-cover object-[var(--media-focus,center)]';
+  });
 </script>
 
 <div
@@ -26,6 +30,7 @@
     className
   )}
   style:--media-focus={demo.focus}
+  style:background-color={cover ? demo.matte : undefined}
 >
   {#if demo.type === 'image'}
     <Image src={demo.src} description={demo.description} {figureNumber} class={mediaClass} />

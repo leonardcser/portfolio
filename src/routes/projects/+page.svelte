@@ -4,73 +4,66 @@
   import Block from '#lib/components/ui/Block.svelte';
   import { getAllProjects, projectCategories, computeFigureNumbers } from '#lib/data/projects.ts';
   import FilterChip from '#lib/components/ui/FilterChip.svelte';
-  import ProjectSection from '#lib/components/site/ProjectSection.svelte';
+  import ProjectGallery from '#lib/components/site/ProjectGallery.svelte';
+  import ProjectList from '#lib/components/site/ProjectList.svelte';
   import { SITE_URL, SITE_NAME } from '#lib/constants.ts';
+  import { onMount } from 'svelte';
+  import { page } from '$app/state';
+  import { replaceState } from '$app/navigation';
 
   const allProjects = getAllProjects();
-  const allProfessional = allProjects.filter((p) => p.category === 'professional');
-  const allPersonal = allProjects.filter((p) => p.category === 'personal');
 
-  // Filter to only categories that have existing projects
-  const allProjectIds = new Set(allProjects.map((p) => p.id));
-  const availableCategories = projectCategories
-    .map((cat) => ({
-      name: cat.name,
-      projectIds: cat.projectIds.filter((id) => allProjectIds.has(id)),
-    }))
-    .filter((cat) => cat.projectIds.length > 0);
-
-  // Reactive state for selected categories
+  /** Selected area ids; mirrored in `?area=` so the homepage can link to a filtered view. */
   let selectedCategories = $state<string[]>([]);
 
-  // Get all project IDs from selected categories (used for visibility)
+  onMount(() => {
+    const known = new Set(projectCategories.map((cat) => cat.id));
+    selectedCategories = page.url.searchParams.getAll('area').filter((id) => known.has(id));
+  });
+
   const visibleProjectIds = $derived(
     selectedCategories.length === 0
-      ? undefined // undefined means all visible
+      ? undefined
       : new Set(
-          availableCategories
-            .filter((cat) => selectedCategories.includes(cat.name))
+          projectCategories
+            .filter((cat) => selectedCategories.includes(cat.id))
             .flatMap((cat) => cat.projectIds)
         )
   );
 
-  // Filter projects based on selected categories (for counting and TOC)
   const filteredProjects = $derived(
     !visibleProjectIds ? allProjects : allProjects.filter((p) => visibleProjectIds.has(p.id))
   );
+  const withMedia = $derived(filteredProjects.filter((p) => p.demo));
+  const smaller = $derived(filteredProjects.filter((p) => !p.demo));
 
-  const filteredProfessional = $derived(
-    filteredProjects.filter((p) => p.category === 'professional')
-  );
-  const filteredPersonal = $derived(filteredProjects.filter((p) => p.category === 'personal'));
+  function select(ids: string[]) {
+    selectedCategories = ids;
+    const url = new URL(page.url.href);
+    url.searchParams.delete('area');
+    for (const id of ids) url.searchParams.append('area', id);
+    replaceState(url, page.state);
+  }
 
-  function toggleCategory(category: string) {
-    if (selectedCategories.includes(category)) {
-      selectedCategories = selectedCategories.filter((c) => c !== category);
-    } else {
-      selectedCategories = [...selectedCategories, category];
-    }
+  function toggleCategory(id: string) {
+    select(
+      selectedCategories.includes(id)
+        ? selectedCategories.filter((c) => c !== id)
+        : [...selectedCategories, id]
+    );
   }
 
   function clearFilters() {
-    selectedCategories = [];
+    select([]);
   }
 
   // Pre-compute figure numbers for ALL projects (so numbers stay stable)
-  const figureNumbers = $derived(computeFigureNumbers(allProjects));
+  const figureNumbers = computeFigureNumbers(allProjects);
 
-  // TOC needs to be reactive to show filtered projects
+  /** The side rail lists the visible project cards, so it doubles as an index. */
   const tocItems: TOCItem[] = $derived([
-    {
-      id: 'professional-work',
-      label: 'Professional Work',
-      subsections: filteredProfessional.map((p) => ({ id: p.id, label: p.title })),
-    },
-    {
-      id: 'projects',
-      label: 'Projects',
-      subsections: filteredPersonal.map((p) => ({ id: p.id, label: p.title })),
-    },
+    ...withMedia.map((p) => ({ id: p.id, label: p.title })),
+    ...(smaller.length ? [{ id: 'smaller', label: 'Smaller projects' }] : []),
   ]);
 </script>
 
@@ -78,14 +71,14 @@
   <title>All Projects - {SITE_NAME}</title>
   <meta
     name="description"
-    content="A complete collection of professional work and personal projects by {SITE_NAME}."
+    content="Every project by {SITE_NAME}: systems, machine learning and developer tools."
   />
   <link rel="canonical" href="{SITE_URL}/projects" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="All Projects - {SITE_NAME}" />
   <meta
     property="og:description"
-    content="A complete collection of professional work and personal projects by {SITE_NAME}."
+    content="Every project by {SITE_NAME}: systems, machine learning and developer tools."
   />
   <meta property="og:url" content="{SITE_URL}/projects" />
   <meta property="og:site_name" content={SITE_NAME} />
@@ -94,7 +87,7 @@
   <meta name="twitter:title" content="All Projects - {SITE_NAME}" />
   <meta
     name="twitter:description"
-    content="A complete collection of professional work and personal projects by {SITE_NAME}."
+    content="Every project by {SITE_NAME}: systems, machine learning and developer tools."
   />
   <meta name="twitter:image" content="{SITE_URL}/og/projects.png" />
 </svelte:head>
@@ -103,13 +96,13 @@
   <Block>
     <h1>All Projects</h1>
     <p>
-      A complete collection of my professional work and personal projects. For featured highlights,
-      visit the <a href="/">homepage</a>.
+      Everything I have built, from research to developer tools. The highlights are on the
+      <a href="/">homepage</a>.
     </p>
 
-    <div class="not-prose mt-6" role="group" aria-label="Filter by category">
+    <div class="not-prose mt-6" role="group" aria-label="Filter by area">
       <div class="mb-3 flex items-baseline gap-3 text-sm">
-        <span class="font-medium text-primary">Filter by category</span>
+        <span class="font-medium text-primary">Filter by area</span>
         <span class="text-muted tabular-nums">
           {filteredProjects.length} of {allProjects.length}
         </span>
@@ -124,37 +117,28 @@
         {/if}
       </div>
       <div class="flex flex-wrap gap-1.5">
-        {#each availableCategories as category (category.name)}
+        {#each projectCategories as category (category.id)}
           <FilterChip
             label={category.name}
             count={category.projectIds.length}
-            pressed={selectedCategories.includes(category.name)}
-            onclick={() => toggleCategory(category.name)}
+            pressed={selectedCategories.includes(category.id)}
+            onclick={() => toggleCategory(category.id)}
           />
         {/each}
       </div>
     </div>
-  </Block>
 
-  <ProjectSection
-    projects={allProfessional}
-    sectionId="professional-work"
-    sectionTitle="Professional Work"
-    {figureNumbers}
-    {visibleProjectIds}
-  />
-
-  <ProjectSection
-    projects={allPersonal}
-    sectionId="projects"
-    sectionTitle="Projects"
-    {figureNumbers}
-    {visibleProjectIds}
-  />
-
-  {#if filteredProjects.length === 0}
-    <Block>
+    {#if withMedia.length}
+      <ProjectGallery projects={withMedia} {figureNumbers} layout="list" class="mt-8" />
+    {/if}
+    {#if smaller.length}
+      <section aria-labelledby="smaller" class="mt-14">
+        <h2 id="smaller">Smaller projects</h2>
+        <ProjectList projects={smaller} />
+      </section>
+    {/if}
+    {#if !filteredProjects.length}
       <p class="text-muted">No projects match the selected filters.</p>
-    </Block>
-  {/if}
+    {/if}
+  </Block>
 </Layout>

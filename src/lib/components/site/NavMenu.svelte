@@ -33,7 +33,7 @@
 
 <div
   class={cn(
-    'fixed inset-0 z-40 flex flex-col bg-background transition-opacity duration-200 motion-reduce:transition-none',
+    'fixed inset-0 z-40 flex flex-col bg-card transition-opacity duration-200 motion-reduce:transition-none',
     open ? 'pointer-events-auto opacity-100' : 'pointer-events-none invisible opacity-0'
   )}
   role="dialog"
@@ -55,8 +55,8 @@
     </button>
   </div>
 
-  <nav aria-label="Main" class="flex flex-1 flex-col overflow-y-auto page-inset py-6">
-    <ul class="flex flex-col">
+  <nav aria-label="Main" class="flex flex-1 flex-col items-center overflow-y-auto page-inset py-10">
+    <ul class="my-auto flex flex-col items-center gap-6 text-center">
       {#each nav as item (item.label)}
         {@const active = isActive(item.href, page.url.pathname)}
         <li>
@@ -66,20 +66,17 @@
             data-umami-event={'navigation-' + item.label.toLowerCase()}
             aria-current={active ? 'page' : undefined}
             class={cn(
-              'flex items-center justify-between border-b border-border py-4 text-2xl font-semibold tracking-[-0.025em] transition-colors',
+              'font-serif text-4xl font-semibold tracking-[-0.02em] transition-colors',
               active ? 'text-primary' : 'text-muted hover:text-primary'
             )}
           >
             {item.label}
-            {#if active}
-              <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
-            {/if}
           </a>
         </li>
       {/each}
     </ul>
 
-    <ul class="mt-auto flex flex-wrap gap-x-6 gap-y-3 pt-10 text-sm font-medium">
+    <ul class="flex flex-wrap justify-center gap-x-6 gap-y-3 pt-10 text-sm font-medium">
       {#each links as link (link.label)}
         <li>
           <a

@@ -9,62 +9,63 @@
   import { page } from '$app/state';
 
   let navMenuOpen = $state(false);
+
+  /** The name already leads home, so the bar lists the other pages. */
+  const pages = nav.filter((item) => item.href !== '/');
+  const socials = links.filter((link) => link.icon);
 </script>
 
+<!-- The top edge of the sheet; it stays in view while the page scrolls under it. -->
 <header
-  class="fixed inset-x-0 top-0 z-30 h-header bg-background/85 backdrop-blur-md supports-[not(backdrop-filter:blur(0))]:bg-background"
+  class="sticky top-0 z-30 h-header border-b border-border bg-card/85 backdrop-blur-md supports-[not(backdrop-filter:blur(0))]:bg-card"
 >
-  <div class="page-frame h-full md:border-x md:border-transparent">
-    <div class="flex h-full items-center gap-6 page-inset">
-      <a
-        href="/"
-        class="text-[0.9375rem] font-semibold tracking-[-0.01em] whitespace-nowrap text-primary"
-        onclick={(e) => {
-          if (page.url.pathname === '/') {
-            e.preventDefault();
-            scrollToTop();
-          }
-        }}
+  <div class="flex h-full items-center gap-6 page-inset">
+    <a
+      href="/"
+      class="text-[0.9375rem] font-semibold tracking-[-0.01em] whitespace-nowrap text-primary"
+      data-umami-event="navigation-home"
+      onclick={(e) => {
+        if (page.url.pathname === '/') {
+          e.preventDefault();
+          scrollToTop();
+        }
+      }}
+    >
+      Leonard Cseres
+    </a>
+
+    <nav aria-label="Main" class="hidden items-center gap-5 sm:flex">
+      {#each pages as item (item.label)}
+        <NavItem
+          href={item.href}
+          label={item.label}
+          umamiEventPrefix={'navigation-' + item.label.toLowerCase()}
+          active={isActive(item.href, page.url.pathname)}
+          class="py-1.5"
+        />
+      {/each}
+    </nav>
+
+    <!-- Equal boxes, no gaps: icons sit evenly spaced; the row pulls right so the last icon lines up with the page edge. -->
+    <div class="ms-auto -me-2.5 flex items-center">
+      {#each socials as link (link.label)}
+        <NavItem
+          href={link.href}
+          label={link.label}
+          icon={link.icon}
+          umamiEventPrefix={'navigation-' + link.label.toLowerCase()}
+          class="size-9 justify-center max-md:hidden"
+        />
+      {/each}
+      <ThemeToggle />
+      <button
+        onclick={() => (navMenuOpen = true)}
+        class="grid size-9 place-items-center text-primary sm:hidden"
+        aria-label="Open menu"
+        aria-expanded={navMenuOpen}
       >
-        Leonard Cseres
-      </a>
-
-      <nav aria-label="Main" class="hidden items-center gap-5 sm:flex">
-        {#each nav as item (item.label)}
-          <NavItem
-            href={item.href}
-            label={item.label}
-            umamiEventPrefix={'navigation-' + item.label.toLowerCase()}
-            active={isActive(item.href, page.url.pathname)}
-            class="py-1.5"
-          />
-        {/each}
-      </nav>
-
-      <div class="ml-auto hidden items-center gap-4 md:flex">
-        {#each links as link (link.label)}
-          <NavItem
-            href={link.href}
-            label={link.label}
-            icon={link.icon}
-            umamiEventPrefix={'navigation-' + link.label.toLowerCase()}
-            class="py-1.5"
-          />
-        {/each}
-        <ThemeToggle class="-ms-2" />
-      </div>
-
-      <div class="ml-auto flex items-center gap-1 md:hidden">
-        <ThemeToggle />
-        <button
-          onclick={() => (navMenuOpen = true)}
-          class="-me-2 grid size-10 place-items-center text-primary"
-          aria-label="Open menu"
-          aria-expanded={navMenuOpen}
-        >
-          <Icon src={IoMenu} size={22} />
-        </button>
-      </div>
+        <Icon src={IoMenu} size={20} />
+      </button>
     </div>
   </div>
 </header>

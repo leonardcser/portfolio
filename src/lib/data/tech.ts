@@ -36,6 +36,8 @@ import {
   SiDjango,
   SiCplusplus,
   SiAmazonaws,
+  SiPython,
+  SiAstro,
 } from 'svelte-icons-pack/si';
 
 /** Brand logo for a project tag, when one exists. */
@@ -60,6 +62,9 @@ export const techLogos: Record<string, IconType> = {
   tmux: SiTmux,
   Terraform: SiTerraform,
   SvelteKit: SiSvelte,
+  Svelte: SiSvelte,
+  Python: SiPython,
+  Astro: SiAstro,
   SQLite: SiSqlite,
   Selenium: SiSelenium,
   SCSS: SiSass,

@@ -61,12 +61,12 @@
           <div
             class="relative h-5 shrink-0 {id === 'opencode' || id === 'omp'
               ? 'bg-accent'
-              : 'bg-muted'}"
+              : 'bg-chart'}"
             style:width={span(x(s.median))}
           ></div>
           <Whisker from={span(x(s.min))} to={span(x(s.max))} />
         </div>
-        <div class="flex h-7 items-center justify-end font-mono text-xs tabular-nums">
+        <div class="flex h-7 items-center justify-end text-[0.8125rem] tabular-nums">
           {ms(s.median)}
         </div>
       </div>
@@ -84,7 +84,7 @@
         <div class="mb-1 text-muted">{agents[hover.id].name}</div>
         <div class="flex justify-between gap-4">
           <span>startup</span>
-          <span class="font-mono">{ms(s.median)}</span>
+          <span class="tabular-nums">{ms(s.median)}</span>
         </div>
         <Spread stat={s} fmt={ms} />
       </Tip>

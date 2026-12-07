@@ -22,6 +22,8 @@
   --color-background: #f5f5f4;
   --color-border: #e5e5e3;
   --color-card: #ffffff;
+  /* Neutral data in charts; the accent marks the series the text talks about. */
+  --color-chart: #bdbdb9;
 
   --spacing-header: 3.75rem;
   --spacing-measure: 40rem;
@@ -87,6 +89,7 @@
     --color-background: #0a0a0a;
     --color-border: #262626;
     --color-card: #111111;
+    --color-chart: #555555;
   }
 }
 
@@ -200,7 +203,12 @@
   text-decoration-color: var(--color-accent);
 }
 
-/* Text links that leave the site end in an arrow that nudges toward its target on hover. */
+/*
+ * Text links that leave the site end in an arrow that nudges toward its target on hover.
+ * Prose links get it automatically; other text links opt in with `.external-link`, on the
+ * link itself or on the title inside a larger link.
+ */
+.external-link::after,
 .prose :where(a[href^='http']):not(:where(.not-prose, .not-prose *, :has(img, svg)))::after {
   content: '';
   display: inline-block;
@@ -215,6 +223,8 @@
     background-color 120ms;
 }
 
+.external-link:hover::after,
+a:hover .external-link::after,
 .prose :where(a[href^='http']):not(:where(.not-prose, .not-prose *, :has(img, svg))):hover::after {
   translate: 1px -1px;
   background-color: var(--color-accent);
@@ -296,7 +306,7 @@
   display: none;
 }
 
-/* Long-form articles: slightly larger text and markdown-style heading markers. */
+/* Long-form articles: slightly larger text. */
 .article-prose {
   font-size: 1.0625rem;
   line-height: 1.7;
@@ -306,35 +316,9 @@
   margin-top: 2em;
 }
 
-.article-prose :where(h2, h3):not(:where(.not-prose, .not-prose *)) {
-  position: relative;
-}
-
-.article-prose :where(h2):not(:where(.not-prose, .not-prose *))::before,
-.article-prose :where(h3):not(:where(.not-prose, .not-prose *))::before {
-  margin-right: 0.5em;
-  font-family: var(--font-mono);
-  font-size: 0.8em;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--color-accent);
-}
-
-.article-prose :where(h2):not(:where(.not-prose, .not-prose *))::before {
-  content: '##';
-}
-
-.article-prose :where(h3):not(:where(.not-prose, .not-prose *))::before {
-  content: '###';
-}
-
-@media (min-width: 768px) {
-  .article-prose :where(h2)::before,
-  .article-prose :where(h3)::before {
-    position: absolute;
-    right: 100%;
-    top: 0.12em;
-  }
+/* Charts number themselves in reading order, like the figures on /projects. */
+.article-prose {
+  counter-reset: figure;
 }
 
 .book-cover {

@@ -120,7 +120,7 @@
         stroke-width="2"
         stroke-linejoin="round"
         stroke-linecap="round"
-        class={s.highlight ? 'stroke-accent' : 'stroke-muted/70'}
+        class={s.highlight ? 'stroke-accent' : 'stroke-chart'}
       />
       {#if end >= 0}
         {@const ex = x(xs[end])}
@@ -129,7 +129,7 @@
           cx={ex}
           cy={ey}
           r="4"
-          class="stroke-card {s.highlight ? 'fill-accent' : 'fill-muted'}"
+          class="stroke-card {s.highlight ? 'fill-accent' : 'fill-chart'}"
           stroke-width="2"
         />
         <!-- A label pushed off its line's end gets a leader back to it. -->
@@ -152,7 +152,7 @@
         {/if}
         <text x={ex + (s.mark ? 34 : 14)} y={ends[i]} dy="0.32em" class="fill-primary">
           {s.label}
-          <tspan class="fill-muted font-mono">{fmtY(s.values[end]!)}</tspan>
+          <tspan class="fill-muted">{fmtY(s.values[end]!)}</tspan>
         </text>
       {/if}
     {/each}
@@ -170,7 +170,7 @@
             cx={x(xs[at])}
             cy={y(s.values[at]!)}
             r="3.5"
-            class="stroke-card {s.highlight ? 'fill-accent' : 'fill-muted'}"
+            class="stroke-card {s.highlight ? 'fill-accent' : 'fill-chart'}"
             stroke-width="2"
           />
         {/if}
@@ -185,10 +185,10 @@
         .sort((a, b) => b.values[at!]! - a.values[at!]!) as s (s.label)}
         <div class="flex items-center justify-between gap-4">
           <span class="inline-flex items-center gap-1.5">
-            <i class="inline-block h-0.5 w-3 {s.highlight ? 'bg-accent' : 'bg-muted'}"></i>
+            <i class="inline-block h-0.5 w-3 {s.highlight ? 'bg-accent' : 'bg-chart'}"></i>
             {s.label}
           </span>
-          <span class="font-mono">{fmtY(s.values[at!]!)}</span>
+          <span class="tabular-nums">{fmtY(s.values[at!]!)}</span>
         </div>
       {/each}
     </Tip>

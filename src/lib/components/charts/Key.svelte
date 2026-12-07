@@ -8,6 +8,6 @@
 </script>
 
 <span class="inline-flex items-center gap-1.5">
-  <i class="inline-block size-2.5 {tone === 'accent' ? 'bg-accent' : 'bg-muted'}"></i>
+  <i class="inline-block size-2.5 {tone === 'accent' ? 'bg-accent' : 'bg-chart'}"></i>
   {label}
 </span>

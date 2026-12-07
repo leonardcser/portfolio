@@ -22,9 +22,7 @@ evolving.
 
 If I had to plot it, it would look something like this:
 
-<div class="flex justify-center">
-  <AiCodeChart />
-</div>
+<AiCodeChart />
 
 Every time something didn't work like I wanted it to, I built something that
 did. Agents made that easy.

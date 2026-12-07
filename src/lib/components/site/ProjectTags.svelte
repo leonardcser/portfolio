@@ -2,7 +2,7 @@
   import Tag from '#lib/components/ui/Tag.svelte';
   import { techLogos } from '#lib/data/tech.ts';
   import { cn } from '#lib/utils.ts';
-  import { LuAward } from 'svelte-icons-pack/lu';
+  import { LuTrophy } from 'svelte-icons-pack/lu';
 
   interface Props {
     tags: string[];
@@ -16,7 +16,7 @@
 
 <ul class={cn('flex flex-wrap gap-1.5', className)} aria-label="Technologies and awards">
   {#each awards as award (award)}
-    <li class="flex"><Tag tag={award} icon={LuAward} tone="accent" /></li>
+    <li class="flex"><Tag tag={award} icon={LuTrophy} tone="accent" /></li>
   {/each}
   {#each tags as tag (tag)}
     <li class="flex"><Tag {tag} icon={techLogos[tag]} /></li>

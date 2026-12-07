@@ -1,6 +1,6 @@
 import { BsGithub } from 'svelte-icons-pack/bs';
 import { IoNewspaper } from 'svelte-icons-pack/io';
-import { LuGlobe } from 'svelte-icons-pack/lu';
+import { LuGlobe, LuPackage } from 'svelte-icons-pack/lu';
 import type { IconType } from 'svelte-icons-pack';
 
 export interface ProjectLink {
@@ -15,29 +15,125 @@ export interface ProjectDemo {
   description: string;
   /** CSS object-position used when the media is cropped, e.g. 'top' or 'left' */
   focus?: string;
-}
-
-export interface GridConfig {
-  span?: 1 | 2; // 1 = half width (default), 2 = full width
+  /** Show the whole media on this backdrop colour instead of cropping it, for media far from 16:9 */
+  matte?: string;
 }
 
 export interface Project {
   id: string;
   title: string;
+  /** Years I worked on it: one year, or the first and last */
+  period: [from: number, to?: number];
   tags: string[];
   links?: ProjectLink[];
   awards?: string[];
   description: string;
+  /** Projects with media get a full card; the others are listed as smaller projects */
   demo?: ProjectDemo;
-  grid?: GridConfig; // Card width in the grid layout
-  category: 'professional' | 'personal';
 }
 
 export const allProjects: Project[] = [
-  // Professional Work
+  {
+    id: 'smelt',
+    title: 'smelt',
+    period: [2026],
+    tags: ['Rust', 'Lua', 'TUI'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/leonardcser/smelt',
+        icon: BsGithub,
+      },
+      {
+        label: 'Visit Site',
+        href: 'https://smeltagent.dev',
+        icon: LuGlobe,
+      },
+    ],
+    description:
+      'A fast, Lua-scriptable coding agent for the terminal. It installs as one small binary, uses less memory and CPU than other agents, and you reshape it with plain Lua files that reload live. It has its own terminal renderer and a Vim editor for the prompt and the transcript.',
+    demo: {
+      type: 'image',
+      src: '/images/smelt/demo.gif',
+      description: 'smelt TUI coding assistant running in the terminal',
+    },
+  },
+  {
+    id: 'harness-lab',
+    title: 'harness lab',
+    period: [2026],
+    tags: ['Python', 'Docker', 'Astro', 'Svelte'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/leonardcser/harness-lab',
+        icon: BsGithub,
+      },
+      {
+        label: 'Visit Site',
+        href: 'https://leonardcser.github.io/harness-lab/',
+        icon: LuGlobe,
+      },
+    ],
+    description:
+      'An open lab that compares coding agents: what they cost your machine, how they behave and how their codebases grow. A resource benchmark runs each agent in its own container against a mock model, and a black-box test suite checks their requests and tool calls.',
+    demo: {
+      type: 'image',
+      src: '/images/harness-lab.png',
+      description: 'harness lab comparing Claude Code, codex, fx, omp, opencode, pi and smelt',
+      focus: 'top',
+    },
+  },
+  {
+    id: 'cursortab',
+    title: 'cursortab.nvim',
+    period: [2025, 2026],
+    tags: ['Lua', 'Go', 'Neovim'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/cursortab/cursortab.nvim',
+        icon: BsGithub,
+      },
+    ],
+    description:
+      'A Neovim plugin for edit completions and cursor position predictions. Supports custom models and integrations with Zeta and SweepAI backends.',
+    demo: {
+      type: 'image',
+      src: '/images/cursortab.gif',
+      description: 'cursortab.nvim demo showing edit completions and cursor predictions in Neovim',
+      focus: 'top',
+    },
+  },
+  {
+    id: 'mlops-guide',
+    title: 'A Guide To MLOps',
+    period: [2023, 2026],
+    tags: ['DVC', 'GCP', 'BentoML', 'LabelStudio', 'Kubernetes'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/swiss-ai-center/a-guide-to-mlops',
+        icon: BsGithub,
+      },
+      {
+        label: 'Visit Site',
+        href: 'https://mlops.swiss-ai-center.ch',
+        icon: LuGlobe,
+      },
+    ],
+    description:
+      'A guide to MLOps for companies and Master students. It covers training a model locally, building a pipeline to evaluate, reproduce and deploy it, and labelling new data with assisted predictions (human in the loop).',
+    demo: {
+      type: 'image',
+      src: '/images/guide_mlops.png',
+      description: 'A Guide to MLOps documentation homepage showcasing the complete ML pipeline',
+    },
+  },
   {
     id: 'greenland-lakes',
     title: 'Greenland Supraglacial Lakes Detection',
+    period: [2023],
     tags: ['MLOps', 'PyTorch', 'DVC'],
     links: [
       {
@@ -60,11 +156,11 @@ export const allProjects: Project[] = [
       description:
         'Satellite imagery showing supraglacial lake segmentation results on Greenland ice sheet',
     },
-    category: 'professional',
   },
   {
     id: 'dafthunk',
     title: 'Dafthunk',
+    period: [2025, 2026],
     tags: ['React', 'Hono', 'Cloudflare'],
     links: [
       {
@@ -78,43 +174,17 @@ export const allProjects: Project[] = [
         icon: LuGlobe,
       },
     ],
-    description:
-      "Contributed in building a workflow execution platform on top of Cloudflare's infrastructure.",
+    description: "A workflow execution platform built on Cloudflare's infrastructure.",
     demo: {
       type: 'image',
       src: '/images/dafthunk.png',
       description: 'Dafthunk workflow execution platform interface',
     },
-    category: 'professional',
-  },
-  {
-    id: 'mlops-guide',
-    title: 'A Guide To MLOps',
-    tags: ['DVC', 'GCP', 'BentoML', 'LabelStudio', 'Kubernetes'],
-    links: [
-      {
-        label: 'GitHub',
-        href: 'https://github.com/swiss-ai-center/a-guide-to-mlops',
-        icon: BsGithub,
-      },
-      {
-        label: 'Visit Site',
-        href: 'https://mlops.swiss-ai-center.ch',
-        icon: LuGlobe,
-      },
-    ],
-    description:
-      'Collaborated on authoring a machine learning operations guide for companies and Master students. The guide covers training a model locally, creating a pipline to evalute, reproduce and deploy, and labelling new data with assisted predictions (Human-in-the-loop).',
-    demo: {
-      type: 'image',
-      src: '/images/guide_mlops.png',
-      description: 'A Guide to MLOps documentation homepage showcasing the complete ML pipeline',
-    },
-    category: 'professional',
   },
   {
     id: 'license-plate',
     title: 'Swiss License Plate Detection',
+    period: [2023, 2024],
     tags: ['MLOps', 'PyTorch', 'Kubernetes', 'DVC'],
     links: [
       {
@@ -129,35 +199,14 @@ export const allProjects: Project[] = [
       type: 'image',
       src: '/images/license_plate.png',
       description: 'DVC pipeline DAG for Swiss license plate detection and OCR model training',
-      focus: 'top',
+      matte: '#fff',
     },
-    category: 'professional',
   },
 
-  // Personal Projects
-  {
-    id: 'smelt',
-    title: 'smelt',
-    tags: ['Rust', 'TUI'],
-    links: [
-      {
-        label: 'GitHub',
-        href: 'https://github.com/leonardcser/smelt',
-        icon: BsGithub,
-      },
-    ],
-    description:
-      'A Rust TUI coding agent that connects to any OpenAI-compatible API (Ollama, OpenAI, etc.). Features configurable tool permissions, multiple modes (Normal, Plan, Apply, Yolo), session persistence, fuzzy history search, and vim mode.',
-    demo: {
-      type: 'image',
-      src: '/images/smelt/demo.gif',
-      description: 'smelt TUI coding assistant running in the terminal',
-    },
-    category: 'personal',
-  },
   {
     id: 'code-llm',
     title: 'CodeLLM',
+    period: [2025, 2026],
     tags: ['PyTorch', 'C++', 'Transformers', 'Lightning', 'DVC'],
     links: [
       {
@@ -175,34 +224,11 @@ export const allProjects: Project[] = [
         'Training metrics showing model perplexity converging below 10 on Python code dataset',
       focus: 'left',
     },
-    grid: { span: 1 },
-    category: 'personal',
-  },
-  {
-    id: 'cursortab',
-    title: 'cursortab.nvim',
-    tags: ['Lua', 'Go', 'Neovim'],
-    links: [
-      {
-        label: 'GitHub',
-        href: 'https://github.com/leonardcser/cursortab.nvim',
-        icon: BsGithub,
-      },
-    ],
-    description:
-      'A Neovim plugin for edit completions and cursor position predictions. Supports custom models and integrations with Zeta and SweepAI backends.',
-    demo: {
-      type: 'image',
-      src: '/images/cursortab.gif',
-      description: 'cursortab.nvim demo showing edit completions and cursor predictions in Neovim',
-      focus: 'top',
-    },
-    grid: { span: 1 },
-    category: 'personal',
   },
   {
     id: 'fieldnode',
     title: 'FieldNode',
+    period: [2026],
     tags: ['KiCad', 'PCB', 'ESP32', 'ESPHome'],
     links: [
       {
@@ -218,12 +244,11 @@ export const allProjects: Project[] = [
       src: '/images/fieldnode/stacked-routing.webp',
       description: 'FieldNode PCB layout showing top, bottom, and internal power routing',
     },
-    grid: { span: 1 },
-    category: 'personal',
   },
   {
     id: 'agent-mux',
     title: 'agent-mux',
+    period: [2026],
     tags: ['Go', 'TUI', 'tmux'],
     links: [
       {
@@ -240,12 +265,36 @@ export const allProjects: Project[] = [
       description: 'agent-mux TUI showing multiplexed AI coding agent sessions in tmux',
       focus: 'top',
     },
-    grid: { span: 1 },
-    category: 'personal',
+  },
+  {
+    id: 'tcloc',
+    title: 'tcloc',
+    period: [2026],
+    tags: ['Rust', 'TUI'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/leonardcser/tcloc',
+        icon: BsGithub,
+      },
+      {
+        label: 'crates.io',
+        href: 'https://crates.io/crates/tcloc',
+        icon: LuPackage,
+      },
+    ],
+    description:
+      'A fast TUI that draws a live treemap of a codebase, sized by lines of code and colored by language.',
+    demo: {
+      type: 'image',
+      src: '/images/tcloc.gif',
+      description: 'tcloc treemap of a codebase in the terminal, sized by lines of code',
+    },
   },
   {
     id: 'mathsnip',
     title: 'MathSnip',
+    period: [2026],
     tags: ['Swift', 'SwiftUI', 'CoreML', 'PyTorch'],
     links: [
       {
@@ -262,12 +311,11 @@ export const allProjects: Project[] = [
       description: 'MathSnip macOS menu bar app for converting mathematical equations to LaTeX',
       focus: 'top',
     },
-    grid: { span: 1 },
-    category: 'personal',
   },
   {
     id: 'texttap',
     title: 'TextTap',
+    period: [2026],
     tags: ['Swift', 'WhisperKit', 'macOS'],
     links: [
       {
@@ -283,12 +331,11 @@ export const allProjects: Project[] = [
       src: '/images/texttap.gif',
       description: 'TextTap demo showing voice-to-text dictation with cursor indicator',
     },
-    grid: { span: 1 },
-    category: 'personal',
   },
   {
     id: 'memsched',
     title: 'MEMsched',
+    period: [2024, 2026],
     tags: ['Typescript', 'SvelteKit', 'Stripe', 'SQLite', 'Cloudflare'],
     links: [
       {
@@ -310,11 +357,11 @@ export const allProjects: Project[] = [
       description: 'MEMsched platform demo showing live widget creation and progress tracking',
       focus: 'top',
     },
-    category: 'personal',
   },
   {
     id: 'commit',
     title: 'commit.',
+    period: [2025],
     tags: ['Figma', 'Expo', 'Hono', 'Stripe', 'Cloudflare', 'HEIG-VD'],
     links: [
       {
@@ -336,11 +383,11 @@ export const allProjects: Project[] = [
       description: 'commit. app demo showing goal creation with financial accountability feature',
       focus: 'top',
     },
-    category: 'personal',
   },
   {
     id: 'scrapeout',
     title: 'Scrapeout',
+    period: [2021],
     tags: ['Typescript', 'SCSS', 'Django', 'Terraform', 'Docker', 'AWS', 'PostgreSQL', 'Neo4j'],
     awards: ['1st Place Hackathon', 'AWS Certified'],
     description:
@@ -351,26 +398,11 @@ export const allProjects: Project[] = [
       description:
         'Scrapeout platform demo displaying conflict of interest graph visualization with Neo4j',
     },
-    category: 'personal',
-  },
-  {
-    id: 'captcha-solver',
-    title: 'Captcha Solver',
-    tags: ['Tensorflow', 'GCP', 'OpenCV'],
-    description:
-      'Built a neural network to solve 6 character captchas from Amazon along with a synthetic data generation using computer graphics techniques. I achieved an average accuracy of 93% on the test set.',
-    demo: {
-      type: 'image',
-      src: '/images/amazoncaptcha.jpg',
-      description:
-        'Amazon CAPTCHA example with 6 distorted characters used for neural network training',
-    },
-    grid: { span: 1 },
-    category: 'personal',
   },
   {
     id: 'slither-rl',
     title: 'Slither.io RL',
+    period: [2021],
     tags: ['Tensorflow', 'Selenium', 'OpenCV'],
     description:
       'Created a neural network to play the game Slither.io. The agent was trained using A2C (actor to critic) reinforcement learning. The agent was able to collect food and avoid other snakes.',
@@ -380,12 +412,11 @@ export const allProjects: Project[] = [
       description:
         'Reinforcement learning agent playing Slither.io, collecting food and avoiding collisions',
     },
-    grid: { span: 1 },
-    category: 'personal',
   },
   {
     id: 'pacman',
     title: 'Pac-Man',
+    period: [2020],
     tags: ['Java', 'EPFL'],
     links: [
       {
@@ -401,13 +432,28 @@ export const allProjects: Project[] = [
       type: 'video',
       src: '/videos/pacman',
       description: 'Pac-Man remake gameplay showing ghost AI behavior and custom level design',
+      matte: '#000',
     },
-    grid: { span: 1 },
-    category: 'personal',
+  },
+  {
+    id: 'intermcp',
+    title: 'intermcp',
+    period: [2026],
+    tags: ['Go', 'MCP'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/leonardcser/intermcp',
+        icon: BsGithub,
+      },
+    ],
+    description:
+      'An MCP server that lets Claude Code agents in separate sessions find and message each other in real time.',
   },
   {
     id: 'mcp-nvim-lsp',
-    title: 'mcp-nvim-lsp',
+    title: 'nvim-lsp-mcp',
+    period: [2025],
     tags: ['Lua', 'Go'],
     links: [
       {
@@ -417,12 +463,12 @@ export const allProjects: Project[] = [
       },
     ],
     description:
-      'Created a MCP (Model Context Protocol) server for fetching Nvim LSP diagnostics through RPC.',
-    category: 'personal',
+      'An MCP server that gives coding agents the LSP diagnostics of a running Neovim, over RPC.',
   },
   {
     id: 'wpm-tracker',
     title: 'wpm-tracker.nvim',
+    period: [2025],
     tags: ['Lua', 'Neovim'],
     links: [
       {
@@ -433,11 +479,11 @@ export const allProjects: Project[] = [
     ],
     description:
       'A Neovim plugin for measuring typing speed with granular tracking. Distinguishes between unassisted keystrokes and AI-enhanced input, exports session data to CSV, and provides lualine integration.',
-    category: 'personal',
   },
   {
     id: 'nvim-tree-crossclip',
     title: 'nvim-tree-crossclip.nvim',
+    period: [2025],
     tags: ['Lua', 'Neovim'],
     links: [
       {
@@ -448,11 +494,11 @@ export const allProjects: Project[] = [
     ],
     description:
       'A persistent clipboard plugin for nvim-tree.lua. Allows file copy/cut/paste operations to survive across Neovim sessions by storing selections to disk.',
-    category: 'personal',
   },
   {
     id: 'web-mcp',
     title: 'web-mcp',
+    period: [2025],
     tags: ['Go', 'MCP'],
     links: [
       {
@@ -462,33 +508,10 @@ export const allProjects: Project[] = [
       },
     ],
     description: 'A Model Context Protocol server providing web search and content retrieval.',
-    category: 'personal',
-  },
-  {
-    id: 'vite-react-ssr',
-    title: 'vite-react-head-ssr',
-    tags: ['React', 'Vite'],
-    links: [
-      {
-        label: 'GitHub',
-        href: 'https://github.com/leonardcser/vite-react-head-ssr',
-        icon: BsGithub,
-      },
-    ],
-    description:
-      'Built a custom server with vite to SSR (server side rendered) the HTML Head of the page and CSR (client side rendering) for the HTML body.',
-    category: 'personal',
   },
 ];
 
-export const featuredProjectIds = [
-  'greenland-lakes',
-  'dafthunk',
-  'mlops-guide',
-  'smelt',
-  'code-llm',
-  'cursortab',
-];
+export const featuredProjectIds = ['smelt', 'cursortab', 'harness-lab', 'mlops-guide'];
 
 export function getFeaturedProjects(): Project[] {
   return featuredProjectIds
@@ -501,43 +524,75 @@ export function getAllProjects(): Project[] {
 }
 
 // Project categories for filtering (by project ID)
-export const projectCategories: { name: string; projectIds: string[] }[] = [
+export interface ProjectCategory {
+  /** Used in links, e.g. `/projects?area=ai` */
+  id: string;
+  name: string;
+  /** What a visitor finds there, in a few words */
+  summary: string;
+  projectIds: string[];
+}
+
+/** Broad areas a visitor can browse by; a project may sit in more than one. */
+export const projectCategories: ProjectCategory[] = [
   {
-    name: 'ML/AI',
+    id: 'ai',
+    name: 'AI & ML',
+    summary: 'Models, MLOps and AI tooling',
     projectIds: [
-      'greenland-lakes',
+      'smelt',
+      'harness-lab',
+      'cursortab',
       'mlops-guide',
+      'greenland-lakes',
       'license-plate',
       'code-llm',
-      'cursortab',
-      'smelt',
       'mathsnip',
       'texttap',
-      'captcha-solver',
       'slither-rl',
     ],
   },
   {
+    id: 'tools',
+    name: 'Developer tools',
+    summary: 'Coding agents, TUIs, Neovim plugins and MCP servers',
+    projectIds: [
+      'smelt',
+      'harness-lab',
+      'cursortab',
+      'agent-mux',
+      'tcloc',
+      'intermcp',
+      'mcp-nvim-lsp',
+      'web-mcp',
+      'wpm-tracker',
+      'nvim-tree-crossclip',
+    ],
+  },
+  {
+    id: 'web',
     name: 'Web',
-    projectIds: ['dafthunk', 'memsched', 'commit', 'scrapeout', 'vite-react-ssr'],
+    summary: 'Platforms and web apps',
+    projectIds: ['dafthunk', 'memsched', 'commit', 'scrapeout'],
   },
   {
-    name: 'Native',
-    projectIds: ['mathsnip', 'texttap', 'commit'],
+    id: 'apps',
+    name: 'Apps & hardware',
+    summary: 'Desktop and mobile apps, and hardware',
+    projectIds: ['mathsnip', 'texttap', 'commit', 'fieldnode'],
   },
   {
+    id: 'games',
     name: 'Games',
+    summary: 'A game remake and a game-playing agent',
     projectIds: ['pacman', 'slither-rl'],
   },
-  {
-    name: 'MCP',
-    projectIds: ['mcp-nvim-lsp', 'web-mcp'],
-  },
-  {
-    name: 'Neovim',
-    projectIds: ['cursortab', 'mcp-nvim-lsp', 'wpm-tracker', 'nvim-tree-crossclip'],
-  },
 ];
+
+/** "2025" or "2025-2026" */
+export function formatPeriod([from, to]: Project['period']): string {
+  return to && to !== from ? `${from}-${to}` : `${from}`;
+}
 
 // Utility: compute figure numbers for projects with demos
 export function computeFigureNumbers(projects: Project[]): Map<string, number> {
