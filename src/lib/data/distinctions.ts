@@ -21,6 +21,17 @@ export interface Distinction {
 /** Competition wins, newest first. */
 export const distinctions: Distinction[] = [
   {
+    event: 'Data-hack Challenge 2026',
+    issuer: 'ThinkSport × Spengler Cup Davos',
+    result: '1st place',
+    date: '2026-12',
+    logo: '/images/distinctions/thinksport.svg',
+    logoClass: 'h-8',
+    summary:
+      'Freeze the moment: the goals of the Spengler Cup 2025 final, rebuilt in 3D from the TV broadcast alone. Stop time inside a goal and walk around it in the browser.',
+    href: 'https://github.com/datahack-heigvd/freeze-the-moment',
+  },
+  {
     event: 'Hack Apertus, Swiss {ai} Weeks',
     issuer: 'Swiss {ai} Weeks',
     result: 'Winning team, Apertus challenge',
