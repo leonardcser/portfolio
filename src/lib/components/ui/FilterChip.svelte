@@ -24,7 +24,7 @@
 >
   {label}
   {#if count !== undefined}
-    <span class={cn('text-xs tabular-nums', pressed ? 'text-card/70' : 'text-muted/80')}>
+    <span class={cn('text-xs tabular-nums', pressed ? 'text-card/70' : 'text-muted')}>
       {count}
     </span>
   {/if}

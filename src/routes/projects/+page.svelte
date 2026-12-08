@@ -129,7 +129,10 @@
     </div>
 
     {#if withMedia.length}
-      <ProjectGallery projects={withMedia} {figureNumbers} layout="list" class="mt-8" />
+      <section aria-labelledby="with-media">
+        <h2 id="with-media" class="sr-only">Projects with demos</h2>
+        <ProjectGallery projects={withMedia} {figureNumbers} layout="list" class="mt-8" />
+      </section>
     {/if}
     {#if smaller.length}
       <section aria-labelledby="smaller" class="mt-14">
