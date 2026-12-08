@@ -40,6 +40,8 @@ export function highlight(code: string, { lang, inline }: { lang: string; inline
   const html = highlighter.codeToHtml(code, {
     lang: language,
     themes: { light: 'github-light', dark: 'github-dark' },
+    // Browsers make a scrolling block keyboard-focusable on their own, and text blocks wrap.
+    tabindex: false,
   });
   return `<div class="code-block" data-lang="${language}"><div class="code-block-header"><span>${language}</span><button type="button" class="code-block-copy" data-umami-event="copy-code">${copyIcon}${checkIcon}<span aria-live="polite">Copy</span></button></div>${html}</div>`;
 }
