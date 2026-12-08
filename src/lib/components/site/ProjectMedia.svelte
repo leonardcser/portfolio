@@ -1,45 +1,32 @@
 <script lang="ts">
   import type { ProjectDemo } from '#lib/data/projects.ts';
-  import Image from '#lib/components/ui/Image.svelte';
-  import AutoplayVideo from '#lib/components/ui/AutoplayVideo.svelte';
+  import Media from '#lib/components/ui/Media.svelte';
   import { cn } from '#lib/utils.ts';
 
   interface Props {
     demo: ProjectDemo;
     figureNumber: number;
-    /** Fill the frame, whose size the caller sets (e.g. an aspect ratio) */
-    cover?: boolean;
+    /** Load at once with high priority, for media likely in the first viewport */
+    priority?: boolean;
+    /** Sets the frame size, e.g. an aspect ratio, which the media fills */
     class?: string;
   }
 
-  const { demo, figureNumber, cover = false, class: className }: Props = $props();
-
-  /** Media with a matte fits whole inside the frame; other media is cropped to fill it. */
-  const mediaClass = $derived.by(() => {
-    if (!cover) return undefined;
-    return demo.matte
-      ? 'h-full object-contain'
-      : 'h-full object-cover object-[var(--media-focus,center)]';
-  });
+  const { demo, figureNumber, priority = false, class: className }: Props = $props();
 </script>
 
+<!-- Media with a matte fits whole inside the frame; other media is cropped to fill it. -->
 <div
-  class={cn(
-    'overflow-hidden border border-border bg-background',
-    cover && '[&>button]:h-full',
-    className
-  )}
+  class={cn('overflow-hidden border border-border bg-background', className)}
   style:--media-focus={demo.focus}
-  style:background-color={cover ? demo.matte : undefined}
+  style:background-color={demo.matte}
 >
-  {#if demo.type === 'image'}
-    <Image src={demo.src} description={demo.description} {figureNumber} class={mediaClass} />
-  {:else}
-    <AutoplayVideo
-      src={demo.src}
-      description={demo.description}
-      {figureNumber}
-      class={mediaClass}
-    />
-  {/if}
+  <Media
+    media={demo.media}
+    description={demo.description}
+    {figureNumber}
+    sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
+    {priority}
+    class={demo.matte ? 'object-contain' : 'object-cover object-[var(--media-focus,center)]'}
+  />
 </div>

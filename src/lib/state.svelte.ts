@@ -1,38 +1,25 @@
-export type MediaPreviewType = 'image' | 'video';
+import type { Media } from '#lib/media.ts';
 
 export interface MediaPreviewState {
-  isOpen: boolean;
-  type: MediaPreviewType | null;
-  src: string | null;
+  media: Media | null;
   description: string | null;
   figureNumber: number | null;
 }
 
 export const mediaPreviewState: MediaPreviewState = $state({
-  isOpen: false,
-  type: null,
-  src: null,
+  media: null,
   description: null,
   figureNumber: null,
 });
 
-export function openMediaPreview(
-  type: MediaPreviewType,
-  src: string,
-  description: string,
-  figureNumber: number
-) {
-  mediaPreviewState.isOpen = true;
-  mediaPreviewState.type = type;
-  mediaPreviewState.src = src;
+export function openMediaPreview(media: Media, description: string, figureNumber?: number) {
+  mediaPreviewState.media = media;
   mediaPreviewState.description = description;
-  mediaPreviewState.figureNumber = figureNumber;
+  mediaPreviewState.figureNumber = figureNumber ?? null;
 }
 
 export function closeMediaPreview() {
-  mediaPreviewState.isOpen = false;
-  mediaPreviewState.type = null;
-  mediaPreviewState.src = null;
+  mediaPreviewState.media = null;
   mediaPreviewState.description = null;
   mediaPreviewState.figureNumber = null;
 }

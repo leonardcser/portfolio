@@ -2,7 +2,7 @@
   import { mediaPreviewState, closeMediaPreview } from '#lib/state.svelte.ts';
 
   $effect(() => {
-    if (mediaPreviewState.isOpen) {
+    if (mediaPreviewState.media) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
@@ -14,7 +14,7 @@
   });
 
   function handleKeydown(event: KeyboardEvent) {
-    if (event.key === 'Escape' && mediaPreviewState.isOpen) {
+    if (event.key === 'Escape' && mediaPreviewState.media) {
       event.preventDefault();
       closeMediaPreview();
     }
@@ -27,9 +27,9 @@
   }
 </script>
 
-<svelte:window on:keydown={handleKeydown} />
+<svelte:window onkeydown={handleKeydown} />
 
-{#if mediaPreviewState.isOpen}
+{#if mediaPreviewState.media}
   <div
     class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
     onclick={handleBackdropClick}
@@ -61,25 +61,22 @@
     </button>
 
     <figure class="flex max-h-[90vh] max-w-[90vw] flex-col items-center gap-4">
-      {#if mediaPreviewState.type === 'image' && mediaPreviewState.src}
-        <img
-          src={mediaPreviewState.src}
-          alt={mediaPreviewState.description ?? ''}
-          class="max-h-[calc(90vh-3rem)] object-contain"
-        />
-      {:else if mediaPreviewState.type === 'video' && mediaPreviewState.src}
+      {#if mediaPreviewState.media.video}
         <video
-          src="{mediaPreviewState.src}.mp4"
+          src={mediaPreviewState.media.video}
           autoplay
           loop
           muted
           playsinline
           class="max-h-[calc(90vh-3rem)] object-contain"
-        >
-          <source src="{mediaPreviewState.src}.mp4" type="video/mp4" />
-          <source src="{mediaPreviewState.src}.ogg" type="video/ogg" />
-          <source src="{mediaPreviewState.src}.webm" type="video/webm" />
-        </video>
+        ></video>
+      {:else}
+        <enhanced:img
+          src={mediaPreviewState.media.picture}
+          alt={mediaPreviewState.description ?? ''}
+          sizes="90vw"
+          class="h-auto max-h-[calc(90vh-3rem)] w-auto object-contain"
+        />
       {/if}
       {#if mediaPreviewState.description && mediaPreviewState.figureNumber}
         <figcaption class="text-center text-sm text-white/80">

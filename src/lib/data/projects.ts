@@ -2,6 +2,7 @@ import { BsGithub } from 'svelte-icons-pack/bs';
 import { IoNewspaper } from 'svelte-icons-pack/io';
 import { LuGlobe, LuPackage } from 'svelte-icons-pack/lu';
 import type { IconType } from 'svelte-icons-pack';
+import { media, type Media } from '#lib/media.ts';
 
 export interface ProjectLink {
   label: string;
@@ -10,8 +11,7 @@ export interface ProjectLink {
 }
 
 export interface ProjectDemo {
-  type: 'image' | 'video';
-  src: string;
+  media: Media;
   description: string;
   /** CSS object-position used when the media is cropped, e.g. 'top' or 'left' */
   focus?: string;
@@ -53,8 +53,7 @@ export const allProjects: Project[] = [
     description:
       'A fast, Lua-scriptable coding agent for the terminal. It installs as one small binary, uses less memory and CPU than other agents, and you reshape it with plain Lua files that reload live. It has its own terminal renderer and a Vim editor for the prompt and the transcript.',
     demo: {
-      type: 'image',
-      src: '/images/smelt/demo.gif',
+      media: media('smelt.mp4'),
       description: 'smelt TUI coding assistant running in the terminal',
     },
   },
@@ -78,8 +77,7 @@ export const allProjects: Project[] = [
     description:
       'An open lab that compares coding agents: what they cost your machine, how they behave and how their codebases grow. A resource benchmark runs each agent in its own container against a mock model, and a black-box test suite checks their requests and tool calls.',
     demo: {
-      type: 'image',
-      src: '/images/harness-lab.png',
+      media: media('harness-lab.png'),
       description: 'harness lab comparing Claude Code, codex, fx, omp, opencode, pi and smelt',
       focus: 'top',
     },
@@ -99,8 +97,7 @@ export const allProjects: Project[] = [
     description:
       'A Neovim plugin for edit completions and cursor position predictions. Supports custom models and integrations with Zeta and SweepAI backends.',
     demo: {
-      type: 'image',
-      src: '/images/cursortab.gif',
+      media: media('cursortab.mp4'),
       description: 'cursortab.nvim demo showing edit completions and cursor predictions in Neovim',
       focus: 'top',
     },
@@ -125,8 +122,7 @@ export const allProjects: Project[] = [
     description:
       'A guide to MLOps for companies and Master students. It covers training a model locally, building a pipeline to evaluate, reproduce and deploy it, and labelling new data with assisted predictions (human in the loop).',
     demo: {
-      type: 'image',
-      src: '/images/guide_mlops.png',
+      media: media('mlops-guide.png'),
       description: 'A Guide to MLOps documentation homepage showcasing the complete ML pipeline',
     },
   },
@@ -151,8 +147,7 @@ export const allProjects: Project[] = [
     description:
       'This project was part of a ACM SIGSPATIAL competition. We segmented supraglacial lakes in Greenland using satellite images. We worked in a team of 5 at <strong>HEIG-VD</strong> and obtained 1st place.',
     demo: {
-      type: 'image',
-      src: '/images/lakes.png',
+      media: media('greenland-lakes.png'),
       description:
         'Satellite imagery showing supraglacial lake segmentation results on Greenland ice sheet',
     },
@@ -176,8 +171,7 @@ export const allProjects: Project[] = [
     ],
     description: "A workflow execution platform built on Cloudflare's infrastructure.",
     demo: {
-      type: 'image',
-      src: '/images/dafthunk.png',
+      media: media('dafthunk.png'),
       description: 'Dafthunk workflow execution platform interface',
     },
   },
@@ -196,8 +190,7 @@ export const allProjects: Project[] = [
     description:
       'This project was part of research into Machine Learning Operations (MLOps) at <strong>HEIG-VD</strong>. It is comprised of two models: one for detecting the license plate and another for recognizing the characters. The key feature is a custom license plate generator in order to train on synthetic data.',
     demo: {
-      type: 'image',
-      src: '/images/license_plate.png',
+      media: media('license-plate.png'),
       description: 'DVC pipeline DAG for Swiss license plate detection and OCR model training',
       matte: '#fff',
     },
@@ -218,8 +211,7 @@ export const allProjects: Project[] = [
     description:
       'Training a code completion language model from scratch based on Qwen3 architecture using a custom BPE tokenizer implemented in C++. The model achieves 496 tokens/second inference on NVIDIA RTX 5070 Ti and converges to under 10 perplexity on Python code.',
     demo: {
-      type: 'image',
-      src: '/images/code-llm-perplexity.png',
+      media: media('code-llm.png'),
       description:
         'Training metrics showing model perplexity converging below 10 on Python code dataset',
       focus: 'left',
@@ -240,8 +232,7 @@ export const allProjects: Project[] = [
     description:
       'Designed and hand-assembled an ESP32-based gate controller PCB with a relay output and contact sensing, integrated with Home Assistant through ESPHome.',
     demo: {
-      type: 'image',
-      src: '/images/fieldnode/stacked-routing.webp',
+      media: media('fieldnode.webp'),
       description: 'FieldNode PCB layout showing top, bottom, and internal power routing',
     },
   },
@@ -260,8 +251,7 @@ export const allProjects: Project[] = [
     description:
       'A TUI for multiplexing AI coding agent sessions in tmux. Lists active agent panes (Claude Code, Open Code, Gemini CLI, Codex CLI) grouped by workspace, with a live preview panel and vim-style navigation.',
     demo: {
-      type: 'image',
-      src: '/images/agent-mux.gif',
+      media: media('agent-mux.mp4'),
       description: 'agent-mux TUI showing multiplexed AI coding agent sessions in tmux',
       focus: 'top',
     },
@@ -286,8 +276,7 @@ export const allProjects: Project[] = [
     description:
       'A fast TUI that draws a live treemap of a codebase, sized by lines of code and colored by language.',
     demo: {
-      type: 'image',
-      src: '/images/tcloc.gif',
+      media: media('tcloc.mp4'),
       description: 'tcloc treemap of a codebase in the terminal, sized by lines of code',
     },
   },
@@ -306,8 +295,7 @@ export const allProjects: Project[] = [
     description:
       'A personal AI agent with a web app for chat, tasks, a calendar, links and images. A Go gateway talks to any OpenAI-compatible model, a local Ollama by default, and serves the web app.',
     demo: {
-      type: 'image',
-      src: '/images/localagent.png',
+      media: media('localagent.png'),
       description: 'localagent web app showing the calendar week view with tasks and time blocks',
       focus: 'left top',
     },
@@ -327,8 +315,7 @@ export const allProjects: Project[] = [
     description:
       'A macOS menu bar app for converting mathematical equations into LaTeX and Typst formats. Uses on-device CoreML inference.',
     demo: {
-      type: 'image',
-      src: '/images/mathsnip.png',
+      media: media('mathsnip.png'),
       description: 'MathSnip macOS menu bar app for converting mathematical equations to LaTeX',
       focus: 'top',
     },
@@ -348,8 +335,7 @@ export const allProjects: Project[] = [
     description:
       'A macOS menu bar app for hands-free voice-to-text dictation. Uses on-device Whisper speech recognition with automatic silence detection.',
     demo: {
-      type: 'image',
-      src: '/images/texttap.gif',
+      media: media('texttap.mp4'),
       description: 'TextTap demo showing voice-to-text dictation with cursor indicator',
     },
   },
@@ -373,8 +359,7 @@ export const allProjects: Project[] = [
     description:
       'Built an online platform to create live widgets for users to share their progress with the world.',
     demo: {
-      type: 'video',
-      src: '/videos/memsched',
+      media: media('memsched.mp4'),
       description: 'MEMsched platform demo showing live widget creation and progress tracking',
       focus: 'top',
     },
@@ -399,8 +384,7 @@ export const allProjects: Project[] = [
     description:
       'Developed an application for creating goals with money on the line. We built the project in 3 weeks during the PDG (projet de groupe) class at <strong>HEIG-VD</strong> in a group of 4.',
     demo: {
-      type: 'video',
-      src: '/videos/commit',
+      media: media('commit.mp4'),
       description: 'commit. app demo showing goal creation with financial accountability feature',
       focus: 'top',
     },
@@ -414,8 +398,7 @@ export const allProjects: Project[] = [
     description:
       'Built a platform for businesses to identify conflict of interest in their data in order to take more informed decisions. Neo4j was used extensively to model complex graph relations.',
     demo: {
-      type: 'video',
-      src: '/videos/scrapeout',
+      media: media('scrapeout.mp4'),
       description:
         'Scrapeout platform demo displaying conflict of interest graph visualization with Neo4j',
     },
@@ -428,8 +411,7 @@ export const allProjects: Project[] = [
     description:
       'Created a neural network to play the game Slither.io. The agent was trained using A2C (actor to critic) reinforcement learning. The agent was able to collect food and avoid other snakes.',
     demo: {
-      type: 'video',
-      src: '/videos/SlitherIORL',
+      media: media('slither-rl.mp4'),
       description:
         'Reinforcement learning agent playing Slither.io, collecting food and avoiding collisions',
     },
@@ -450,8 +432,7 @@ export const allProjects: Project[] = [
     description:
       'Remake of the classic Pacman game. This project was done in a team of 2 for the Introduction to Programming (CS-107) course at <strong>EPFL</strong>.<br />It includes all ghosts and their AI, a map editor, a leaderboard system, custom menu and more.',
     demo: {
-      type: 'video',
-      src: '/videos/pacman',
+      media: media('pacman.mp4'),
       description: 'Pac-Man remake gameplay showing ghost AI behavior and custom level design',
       matte: '#000',
     },

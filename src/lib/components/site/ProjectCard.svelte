@@ -10,10 +10,18 @@
     figureNumber: number;
     /** Media beside the text instead of above it */
     row?: boolean;
+    /** Load the media at once, for a card likely in the first viewport */
+    priority?: boolean;
     class?: string;
   }
 
-  const { project, figureNumber, row = false, class: className }: Props = $props();
+  const {
+    project,
+    figureNumber,
+    row = false,
+    priority = false,
+    class: className,
+  }: Props = $props();
 </script>
 
 <article
@@ -26,7 +34,7 @@
     <ProjectMedia
       demo={project.demo}
       {figureNumber}
-      cover
+      {priority}
       class={cn(
         'aspect-video border-0 border-b',
         row && 'xl:w-full xl:self-stretch xl:border-r xl:border-b-0 xl:contain-size'

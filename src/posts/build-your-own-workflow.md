@@ -12,6 +12,7 @@ tags:
   import CursorLogo from '#lib/components/icons/CursorLogo.svelte';
   import ClaudeLogo from '#lib/components/icons/ClaudeLogo.svelte';
   import OpencodeLogo from '#lib/components/icons/OpencodeLogo.svelte';
+  import ProseMedia from '#lib/components/ui/ProseMedia.svelte';
 </script>
 
 The best developer tool doesn't exist yet — because you haven't built it.
@@ -56,7 +57,10 @@ come back to a working result. Running agents unsupervised meant running several
 in parallel — which created a new problem: managing multiple sessions. So I
 built [`agent-mux`](https://github.com/leonardcser/agent-mux) in an afternoon.
 
-![agent-mux](/images/agent-mux.gif)
+<ProseMedia
+  src="agent-mux.mp4"
+  description="agent-mux managing several agent sessions in tmux"
+/>
 
 ## Building what's missing
 
@@ -66,7 +70,10 @@ wanted was a fast agent that fits in naturally.
 
 So I built [`smelt`](https://github.com/leonardcser/smelt).
 
-![smelt](/images/smelt/demo2.gif)
+<ProseMedia
+  src="smelt-workflow.mp4"
+  description="smelt running an agentic coding session in the terminal"
+/>
 
 It's a lightweight Rust CLI for agentic coding — tool use, sessions,
 permissions, the whole package. 20K LOC. Written by Claude Code. In a weekend.

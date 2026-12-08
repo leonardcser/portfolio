@@ -21,9 +21,10 @@
     className
   )}
 >
-  {#each projects as project (project.id)}
+  {#each projects as project, index (project.id)}
     <ProjectCard
       {project}
+      priority={index === 0}
       figureNumber={figureNumbers.get(project.id) ?? 0}
       row={layout === 'list'}
     />
