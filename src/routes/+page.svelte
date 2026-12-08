@@ -8,6 +8,8 @@
   import DistinctionList from '#lib/components/site/DistinctionList.svelte';
   import PostIndex from '#lib/components/site/PostIndex.svelte';
   import Timeline from '#lib/components/site/Timeline.svelte';
+  import Announcement from '#lib/components/site/Announcement.svelte';
+  import { announcement, isAnnouncementActive } from '#lib/data/announcement.ts';
   import { getFeaturedProjects, computeFigureNumbers } from '#lib/data/projects.ts';
   import { distinctions } from '#lib/data/distinctions.ts';
   import { journey } from '#lib/data/journey.ts';
@@ -75,6 +77,9 @@
 <Layout>
   <!-- Who, what, proof and contact, all before the first scroll -->
   <Block>
+    {#if isAnnouncementActive(announcement)}
+      <Announcement {announcement} />
+    {/if}
     <h1 class="text-[clamp(2.5rem,1.9rem+2.6vw,3.5rem)]!">{SITE_NAME}</h1>
     <p
       class="not-prose mt-4 max-w-[46rem] text-xl leading-snug font-medium text-primary sm:text-[1.375rem]"
