@@ -49,7 +49,8 @@ export default defineConfig({
             }),
     }),
     sveltekit({
-      adapter: adapter(),
+      // Unknown URLs get this page, which renders the site's error page in the browser.
+      adapter: adapter({ fallback: '404.html' }),
       prerender: {
         handleUnseenRoutes: 'ignore',
       },
