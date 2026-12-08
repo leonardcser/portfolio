@@ -21,6 +21,8 @@ export default defineConfig({
     sveltekit({
       // Unknown URLs get this page, which renders the site's error page in the browser.
       adapter: adapter({ fallback: '404.html' }),
+      // Styles ship inside each page, so the first paint does not wait on a stylesheet request.
+      inlineStyleThreshold: Infinity,
       prerender: {
         handleUnseenRoutes: 'ignore',
       },

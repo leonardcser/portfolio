@@ -1,0 +1,9 @@
+# Cloudflare caching rules for the static site.
+
+# Build output with a content hash in its name never changes.
+/_app/immutable/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images in static/ keep their name when replaced, so caches revalidate them after a week.
+/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
