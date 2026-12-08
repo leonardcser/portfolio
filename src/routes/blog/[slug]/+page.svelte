@@ -7,6 +7,7 @@
   import { Icon } from 'svelte-icons-pack';
   import { FiChevronDown, FiArrowLeft } from 'svelte-icons-pack/fi';
   import { SITE_URL, SITE_NAME } from '#lib/constants.ts';
+  import { copyCode } from '#lib/code-block/copy.ts';
 
   let { data } = $props();
 
@@ -130,7 +131,7 @@
         </details>
       {/if}
 
-      <div class="article-prose prose max-w-measure">
+      <div class="article-prose prose max-w-measure" {@attach copyCode}>
         {#if data.content}
           <data.content />
         {/if}

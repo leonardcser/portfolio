@@ -46,8 +46,9 @@ ask a fresh agent to review the work — it catches things the first one won't,
 but it also lacks context, so some suggestions are false positives. I pass them
 back to the original:
 
-> Investigate each of these suggestions and check if they are false positives or
-> we should address them.
+```text
+Investigate each of these suggestions and check if they are false positives or we should address them.
+```
 
 The combination of both perspectives leads to a better result than either would
 have reached alone.
@@ -60,12 +61,13 @@ task, I ask it to critique its own work. Peter Steinberger
 wrote the code, what would you do better?" This has been one of the highest ROI
 things I do. The prompts I use:
 
-> Now that you did these changes, what would you refactor/change to
-> simplify/improve the code. Only include things that are really worth it if
-> anything.
+```text
+Now that you did these changes, what would you refactor/change to simplify/improve the code. Only include things that are really worth it if anything.
+```
 
-> Now that you did these changes, would there be better ways of doing this. Only
-> include things that are really worth it if anything.
+```text
+Now that you did these changes, would there be better ways of doing this. Only include things that are really worth it if anything.
+```
 
 The "only worth it" part matters — without it, agents will suggest rewrites for
 the sake of rewriting.
