@@ -91,6 +91,8 @@
 @layer base {
   html {
     scroll-padding-top: calc(var(--spacing-header) + 1.5rem);
+    /* Reserve the scrollbar's space so short and long pages share one width. */
+    scrollbar-gutter: stable;
     -webkit-text-size-adjust: 100%;
   }
 
