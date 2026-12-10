@@ -25,6 +25,9 @@
   <title>{data.book.title} - Library - {SITE_NAME}</title>
   <meta name="description" content={data.book.description} />
   <link rel="canonical" href="{SITE_URL}/library/{data.book.slug}" />
+  {#if !data.book.review}
+    <meta name="robots" content="noindex" />
+  {/if}
   <meta property="og:type" content="book" />
   <meta property="og:title" content="{data.book.title} - Library - {SITE_NAME}" />
   <meta property="og:description" content={data.book.description} />

@@ -15,7 +15,7 @@ export const GET: RequestHandler = async () => {
     '/blog',
     '/projects',
     '/library',
-    ...books.map((book) => `/library/${book.slug}`),
+    ...books.filter((book) => book.review).map((book) => `/library/${book.slug}`),
   ];
 
   const posts = import.meta.glob('/src/posts/*.md', { eager: true });
