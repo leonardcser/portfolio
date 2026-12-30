@@ -1,3 +1,6 @@
+import { LuGlobe } from 'svelte-icons-pack/lu';
+import type { ProjectLink } from '#lib/data/projects.ts';
+
 export interface Distinction {
   /** Competition or event name */
   event: string;
@@ -12,10 +15,10 @@ export interface Distinction {
   /** Size adjustment so logos of different shapes look balanced */
   logoClass?: string;
   summary: string;
-  /** Project on the site that came out of the event */
+  /** Project on the site that came out of the event; its links are shown with the result */
   projectId?: string;
-  /** External page for the result, when it has no project on the site */
-  href?: string;
+  /** Links for a result that has no project on the site */
+  links?: ProjectLink[];
 }
 
 /** Competition wins, newest first. */
@@ -29,7 +32,7 @@ export const distinctions: Distinction[] = [
     logoClass: 'h-8',
     summary:
       'Freeze the moment: the goals of the Spengler Cup 2025 final, rebuilt in 3D from the TV broadcast alone. Stop time inside a goal and walk around it in the browser.',
-    href: 'https://github.com/datahack-heigvd/freeze-the-moment',
+    projectId: 'freeze-the-moment',
   },
   {
     event: 'Hack Apertus, Swiss {ai} Weeks',
@@ -39,7 +42,7 @@ export const distinctions: Distinction[] = [
     logo: '/images/distinctions/swiss-ai-weeks.png',
     summary:
       'Play Apertus: party games where one player is Apertus, the Swiss open LLM, to collect the Swiss human judgment it was never trained on.',
-    href: 'https://playapertus.ch',
+    links: [{ label: 'Visit Site', href: 'https://playapertus.ch', icon: LuGlobe }],
   },
   {
     event: 'CYD Campus LLM Hackathon',
