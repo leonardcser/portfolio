@@ -2,6 +2,7 @@ import { BsGithub } from 'svelte-icons-pack/bs';
 import { IoNewspaper } from 'svelte-icons-pack/io';
 import { LuGlobe, LuPackage } from 'svelte-icons-pack/lu';
 import type { IconType } from 'svelte-icons-pack';
+import { SrfLogo } from '#lib/components/icons/srf.ts';
 import { media, type Media } from '#lib/media.ts';
 
 export interface ProjectLink {
@@ -80,6 +81,37 @@ export const allProjects: Project[] = [
       media: media('harness-lab.png'),
       description: 'harness lab comparing Claude Code, codex, fx, omp, opencode, pi and smelt',
       focus: 'top',
+    },
+  },
+  {
+    id: 'freeze-the-moment',
+    title: 'Freeze the moment',
+    period: [2026],
+    tags: ['PyTorch', 'three.js', 'DVC', 'HEIG-VD'],
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/datahack-heigvd/freeze-the-moment',
+        icon: BsGithub,
+      },
+      {
+        label: 'Read Article',
+        href: 'https://www.spenglercup.ch/en/news/hcds-first-goal-youve-never-seen-it',
+        icon: IoNewspaper,
+      },
+      {
+        label: 'Seen on SRF',
+        href: 'https://www.srf.ch/play/tv/-/video/-?urn=urn:swisstxt:video:srf:1858988&startTime=3266',
+        icon: SrfLogo,
+      },
+    ],
+    awards: ['1st Place Data-hack 2026'],
+    description:
+      'Rebuilds ice hockey goals in 3D from the TV broadcast alone. Stop time inside a goal and walk around it in the browser.',
+    demo: {
+      media: media('freeze-the-moment.png'),
+      description: "3D replay of Filip Zadina's goal for HC Davos at the Spengler Cup 2026",
+      focus: '70%',
     },
   },
   {
@@ -544,6 +576,7 @@ export const projectCategories: ProjectCategory[] = [
     projectIds: [
       'smelt',
       'harness-lab',
+      'freeze-the-moment',
       'cursortab',
       'mlops-guide',
       'greenland-lakes',
@@ -576,7 +609,7 @@ export const projectCategories: ProjectCategory[] = [
     id: 'web',
     name: 'Web',
     summary: 'Platforms and web apps',
-    projectIds: ['dafthunk', 'memsched', 'commit', 'scrapeout'],
+    projectIds: ['freeze-the-moment', 'dafthunk', 'memsched', 'commit', 'scrapeout'],
   },
   {
     id: 'apps',
