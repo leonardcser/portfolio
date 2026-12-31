@@ -2,6 +2,7 @@ import { BsGithub } from 'svelte-icons-pack/bs';
 import { IoNewspaper } from 'svelte-icons-pack/io';
 import { LuGlobe, LuPackage } from 'svelte-icons-pack/lu';
 import type { IconType } from 'svelte-icons-pack';
+import { SpenglerCupLogo } from '#lib/components/icons/spengler-cup.ts';
 import { SrfLogo } from '#lib/components/icons/srf.ts';
 import { TwentyMinutesLogo } from '#lib/components/icons/twenty-minutes.ts';
 import { media, type Media } from '#lib/media.ts';
@@ -92,14 +93,9 @@ export const allProjects: Project[] = [
     tags: ['PyTorch', 'three.js', 'DVC', 'HEIG-VD'],
     links: [
       {
-        label: 'GitHub',
-        href: 'https://github.com/datahack-heigvd/freeze-the-moment',
-        icon: BsGithub,
-      },
-      {
         label: 'Spengler Cup',
         href: 'https://www.spenglercup.ch/en/news/hcds-first-goal-youve-never-seen-it',
-        icon: IoNewspaper,
+        icon: SpenglerCupLogo,
       },
       {
         label: '20 minutes',
@@ -107,7 +103,12 @@ export const allProjects: Project[] = [
         icon: TwentyMinutesLogo,
       },
       {
-        label: 'Seen on SRF',
+        label: 'GitHub',
+        href: 'https://github.com/datahack-heigvd/freeze-the-moment',
+        icon: BsGithub,
+      },
+      {
+        label: 'On SRF',
         icon: SrfLogo,
       },
     ],
