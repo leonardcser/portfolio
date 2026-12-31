@@ -101,7 +101,7 @@ export const allProjects: Project[] = [
       },
       {
         label: 'Seen on SRF',
-        href: 'https://www.srf.ch/play/tv/-/video/-?urn=urn:swisstxt:video:srf:1858988&startTime=3266',
+        href: 'https://www.youtube.com/watch?v=uXxHY8qkAz0&t=3325s',
         icon: SrfLogo,
       },
     ],
