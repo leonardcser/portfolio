@@ -3,6 +3,7 @@ import { IoNewspaper } from 'svelte-icons-pack/io';
 import { LuGlobe, LuPackage } from 'svelte-icons-pack/lu';
 import type { IconType } from 'svelte-icons-pack';
 import { SrfLogo } from '#lib/components/icons/srf.ts';
+import { TwentyMinutesLogo } from '#lib/components/icons/twenty-minutes.ts';
 import { media, type Media } from '#lib/media.ts';
 
 export interface ProjectLink {
@@ -102,7 +103,7 @@ export const allProjects: Project[] = [
       {
         label: '20 minutes',
         href: 'https://www.20min.ch/fr/story/hockey-sur-glace-davos-a-marque-un-but-et-on-peut-le-revoir-dans-tous-les-sens-103693393',
-        icon: IoNewspaper,
+        icon: TwentyMinutesLogo,
       },
       {
         label: 'Seen on SRF',
