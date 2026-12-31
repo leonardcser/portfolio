@@ -95,8 +95,13 @@ export const allProjects: Project[] = [
         icon: BsGithub,
       },
       {
-        label: 'Read Article',
+        label: 'Spengler Cup',
         href: 'https://www.spenglercup.ch/en/news/hcds-first-goal-youve-never-seen-it',
+        icon: IoNewspaper,
+      },
+      {
+        label: '20 minutes',
+        href: 'https://www.20min.ch/fr/story/hockey-sur-glace-davos-a-marque-un-but-et-on-peut-le-revoir-dans-tous-les-sens-103693393',
         icon: IoNewspaper,
       },
       {
