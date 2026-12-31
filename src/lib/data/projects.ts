@@ -8,7 +8,8 @@ import { media, type Media } from '#lib/media.ts';
 
 export interface ProjectLink {
   label: string;
-  href: string;
+  /** Left out for a mention that has no page to open */
+  href?: string;
   icon?: IconType;
 }
 
@@ -107,7 +108,6 @@ export const allProjects: Project[] = [
       },
       {
         label: 'Seen on SRF',
-        href: 'https://www.youtube.com/watch?v=uXxHY8qkAz0&t=3325s',
         icon: SrfLogo,
       },
     ],
