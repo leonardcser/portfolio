@@ -113,11 +113,10 @@ export const allProjects: Project[] = [
     ],
     awards: ['1st Place Data-hack 2026'],
     description:
-      'Rebuilds ice hockey goals in 3D from the TV broadcast alone. Stop time inside a goal and walk around it in the browser.',
+      'Rebuilds ice hockey goals in 3D. Stop time inside a goal and walk around it in the browser.',
     demo: {
-      media: media('freeze-the-moment.png'),
+      media: media('freeze-the-moment.mp4'),
       description: "3D replay of Filip Zadina's goal for HC Davos at the Spengler Cup 2026",
-      focus: '70%',
     },
   },
   {
